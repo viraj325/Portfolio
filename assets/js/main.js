@@ -13,6 +13,80 @@ const themeToggle = document.getElementById('themeToggle');
 
         const savedTheme = localStorage.getItem('theme') || 'light';
         body.setAttribute('data-theme', savedTheme);
+
+        const travelMore = document.getElementById('travelMore');
+        const extraTravelPins = document.querySelectorAll('#travel [data-travel-extra]');
+        if (travelMore && extraTravelPins.length) {
+            const travelMoreLabel = travelMore.querySelector('.travel-more-label');
+            const extraPlaces = document.querySelectorAll('#travelPlaces [data-travel-extra]').length;
+            travelMore.hidden = false;
+            travelMore.addEventListener('click', () => {
+                const expanded = travelMore.getAttribute('aria-expanded') === 'false';
+                travelMore.setAttribute('aria-expanded', String(expanded));
+                travelMoreLabel.textContent = expanded ? 'Show less' : `Show ${extraPlaces} more`;
+                for (const pin of extraTravelPins) pin.toggleAttribute('hidden', !expanded);
+            });
+        }
+
+        const travelMapSelector = document.querySelector('.travel-map-selector');
+        if (travelMapSelector) {
+            const mapSwitch = document.getElementById('travelMapSignature');
+            const mapStack = document.querySelector('.travel-map-stack');
+            const signatureMap = document.getElementById('travelSignatureMap');
+            const dottedMap = document.getElementById('travelDottedMap');
+            const syncMap = () => {
+                const showSignature = mapSwitch.checked;
+                mapStack.classList.toggle('is-dotted', !showSignature);
+                signatureMap.inert = !showSignature;
+                dottedMap.inert = showSignature;
+            };
+            travelMapSelector.addEventListener('change', syncMap);
+            syncMap();
+            travelMapSelector.hidden = false;
+        }
+
+        const travelPinLabel = document.querySelector('.travel-pin-label');
+        if (travelPinLabel) {
+            let activePin;
+            const hidePinLabel = () => {
+                activePin?.classList.remove('is-active');
+                activePin = null;
+                travelPinLabel.classList.remove('is-open');
+            };
+            const positionPinLabel = () => {
+                if (!activePin) return;
+                const mapPanel = travelPinLabel.parentElement;
+                const map = mapPanel.getBoundingClientRect();
+                const pin = activePin.getBoundingClientRect();
+                const halfLabel = travelPinLabel.offsetWidth / 2;
+                travelPinLabel.style.setProperty('--pin-start-x', pin.width / travelPinLabel.offsetWidth);
+                travelPinLabel.style.setProperty('--pin-start-y', pin.height / travelPinLabel.offsetHeight);
+                const x = pin.left + pin.width / 2 - map.left - mapPanel.clientLeft;
+                travelPinLabel.style.left = `${Math.max(halfLabel, Math.min(x, map.width - halfLabel))}px`;
+                travelPinLabel.style.top = `${pin.top + pin.height / 2 - map.top - mapPanel.clientTop}px`;
+            };
+            for (const pin of document.querySelectorAll('.travel-map-pins circle')) {
+                const show = () => {
+                    if (activePin === pin) return;
+                    hidePinLabel();
+                    activePin = pin;
+                    pin.classList.add('is-active');
+                    travelPinLabel.textContent = pin.getAttribute('aria-label');
+                    positionPinLabel();
+                    travelPinLabel.classList.add('is-open');
+                };
+                const hide = () => { if (activePin === pin) hidePinLabel(); };
+                pin.addEventListener('pointerenter', show);
+                pin.addEventListener('pointerleave', () => { if (document.activeElement !== pin) hide(); });
+                pin.addEventListener('focus', show);
+                pin.addEventListener('blur', hide);
+                pin.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+            }
+            window.addEventListener('resize', positionPinLabel);
+            travelMore?.addEventListener('click', hidePinLabel);
+            travelMapSelector?.addEventListener('change', hidePinLabel);
+        }
+
         const quotes = [
             { text: 'The impediment to action advances action. What stands in the way becomes the way.', author: 'Marcus Aurelius' },
             { text: 'No man is free who is not master of himself.', author: 'Epictetus' },
@@ -199,7 +273,7 @@ const themeToggle = document.getElementById('themeToggle');
             version: () => {
                 printLines([
                     'Portfolio CLI v1.4.0',
-                    'Last updated: November 25, 2026',
+                    'Last updated: November 30, 2026',
                     'Build: scroll-drawn career pathway, branded company views, monthly overviews and stock snapshots',
                     'Products: Loop Safety, Ghost Finance Terminal, Presence, Seed',
                     'Timeline: company-news/index.html — curved pathway with scroll-revealed event panels',
