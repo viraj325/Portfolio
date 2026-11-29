@@ -1,0 +1,140 @@
+.travel-page {
+    max-width: 1040px;
+    margin-inline: auto;
+    padding: 32px clamp(20px, 5vw, 56px) 64px;
+}
+
+.travel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.travel-nav a, .travel-credits a {
+    color: var(--text-secondary);
+    text-underline-offset: 4px;
+}
+
+.travel-nav button {
+    border: 1px solid var(--border-primary);
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.travel-intro { margin-block: clamp(56px, 9vw, 112px) 48px; }
+
+.travel-intro h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -.045em;
+    margin-bottom: 16px;
+}
+
+.travel-intro h1 span { color: var(--accent-primary); }
+.travel-intro p { color: var(--text-secondary); }
+.travel-date-note { margin-top: 10px; font-size: .8rem; }
+
+.travel-timeline {
+    --track-x: 50%;
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.travel-timeline::before,
+.travel-timeline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--track-x);
+    width: 2px;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.travel-timeline::before { background: var(--border-primary); }
+.travel-timeline::after {
+    background: var(--accent-primary);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary), transparent 45%);
+    transform: translateX(-50%) scaleY(var(--travel-progress, 1));
+    transform-origin: top;
+}
+
+.travel-stop {
+    position: relative;
+    display: flex;
+    width: 100%;
+    padding-block: 24px 48px;
+}
+
+.travel-stop:nth-child(even) { justify-content: flex-end; }
+.travel-stop figure { width: 43%; text-align: center; margin: 0; }
+
+.travel-stop::before {
+    content: '';
+    position: absolute;
+    left: var(--track-x);
+    top: 50%;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--border-primary);
+    border-radius: 50%;
+    background: var(--bg-primary);
+    transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+
+.travel-stop.is-passed::before {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-primary), transparent 84%);
+}
+
+.photo-stamp {
+    --stamp-paper: #f6ecd7;
+    --perforation: radial-gradient(circle, var(--bg-primary) 0 3px, transparent 3.5px);
+    width: min(100%, 280px);
+    margin-inline: auto;
+    padding: 13px;
+    background:
+        var(--perforation) left -6px top / 12px 12px repeat-y,
+        var(--perforation) right -6px top / 12px 12px repeat-y,
+        var(--perforation) left top -6px / 12px 12px repeat-x,
+        var(--perforation) left bottom -6px / 12px 12px repeat-x,
+        var(--stamp-paper);
+}
+
+.photo-stamp img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: center;
+}
+
+.photo-stamp-france img { object-position: center 35%; }
+.travel-stop figcaption { margin-top: 17px; }
+.travel-stop time { color: var(--text-secondary); font-size: .8rem; }
+.travel-stop h2 { margin: 4px 0 0; font-size: clamp(1.2rem, 3vw, 1.65rem); font-weight: 400; }
+.travel-credits { margin-top: 48px; color: var(--text-secondary); font-size: .78rem; line-height: 1.65; }
+
+@media (max-width: 680px) {
+    .travel-timeline { --track-x: 10px; }
+    .travel-stop, .travel-stop:nth-child(even) { justify-content: flex-start; padding-left: 38px; }
+    .travel-stop figure { width: 100%; max-width: 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .travel-timeline::after { transform: translateX(-50%); }
+    .travel-stop::before { transition: none; }
+}

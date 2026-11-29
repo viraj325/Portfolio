@@ -1333,7 +1333,9 @@
             z-index: 0;
         }
         .travel-view-all-btn {
+            display: inline-block;
             margin-top: 16px;
+            text-decoration: none;
         }
 
 
