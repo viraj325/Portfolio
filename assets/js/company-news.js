@@ -269,15 +269,18 @@ export function enableDrag(rail) {
     rail.addEventListener('click', event => { if (moved) { event.preventDefault(); event.stopImmediatePropagation(); moved = false; } }, true);
 }
 
-export function journeyGeometry(count, narrow = false) {
+export function journeyGeometry(count, narrow = false, width = 1000) {
     const step = narrow ? 208 : 240;
     const tail = narrow ? 136 : 160;
     const height = Math.max(count, 1) * step + tail;
-    const middle = narrow ? 90 : 500;
+    const middle = width * (narrow ? .09 : .5);
     const points = Array.from({ length: count }, (_, index) => ({
-        x: narrow ? (index % 2 ? 108 : 72) : (index % 2 ? 570 : 430),
+        x: narrow ? middle : width * (index % 2 ? .57 : .43),
         y: (index + .5) * step
     }));
+    if (narrow) {
+        return { path: `M ${middle} 0 V ${height}`, points, height, step, tail, endX: middle };
+    }
     let path = `M ${middle} 0`;
     let previous = { x: middle, y: 0 };
     for (const point of points) {
@@ -291,7 +294,7 @@ export function journeyGeometry(count, narrow = false) {
 
 export function journeyProgress(top, height, viewportHeight) {
     const anchor = viewportHeight * .68;
-    // Finish with breathing room beneath the route and its glowing marker.
+    // Finish with breathing room beneath the route and Current details.
     const finishLine = viewportHeight * .8;
     const distance = Math.max(1, height - finishLine + anchor);
     return Math.min(1, Math.max(0, (anchor - top) / distance));
@@ -308,26 +311,29 @@ function renderEntireTimeline(data) {
     const canvas = element('div', 'journey-canvas');
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.classList.add('journey-route');
-    svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('aria-hidden', 'true');
     const track = document.createElementNS(svg.namespaceURI, 'path');
     track.classList.add('journey-track');
     const progress = document.createElementNS(svg.namespaceURI, 'path');
     progress.classList.add('journey-progress');
     const definitions = document.createElementNS(svg.namespaceURI, 'defs');
-    const clip = document.createElementNS(svg.namespaceURI, 'clipPath');
-    clip.id = 'journeyProgressClip';
-    clip.setAttribute('clipPathUnits', 'userSpaceOnUse');
-    const clipArea = document.createElementNS(svg.namespaceURI, 'rect');
-    clipArea.setAttribute('width', '1000');
-    clipArea.setAttribute('height', '0');
-    clip.append(clipArea);
-    definitions.append(clip);
-    progress.setAttribute('clip-path', 'url(#journeyProgressClip)');
-    const traveler = document.createElementNS(svg.namespaceURI, 'circle');
-    traveler.classList.add('journey-traveler');
-    traveler.setAttribute('r', '6');
-    svg.append(definitions, track, progress, traveler);
+    const gradient = document.createElementNS(svg.namespaceURI, 'linearGradient');
+    gradient.id = 'journeyGlowGradient';
+    gradient.setAttribute('gradientUnits', 'userSpaceOnUse');
+    gradient.setAttribute('x2', '0');
+    const fade = document.createElementNS(svg.namespaceURI, 'stop');
+    fade.setAttribute('stop-opacity', '0');
+    const bright = document.createElementNS(svg.namespaceURI, 'stop');
+    bright.setAttribute('offset', '1');
+    gradient.append(fade, bright);
+    definitions.append(gradient);
+    const glow = document.createElementNS(svg.namespaceURI, 'path');
+    glow.classList.add('journey-glow');
+    glow.setAttribute('stroke', 'url(#journeyGlowGradient)');
+    const drawn = document.createElementNS(svg.namespaceURI, 'g');
+    drawn.setAttribute('visibility', 'hidden');
+    drawn.append(progress, glow);
+    svg.append(definitions, track, drawn);
     const list = element('ol', 'journey-events');
     list.setAttribute('aria-label', 'Career and company events in chronological order');
     for (const event of events) {
@@ -363,26 +369,28 @@ function renderEntireTimeline(data) {
         if (!view.isConnected) return;
         const rect = canvas.getBoundingClientRect();
         const fraction = reducedMotion.matches ? 1 : journeyProgress(rect.top, rect.height, innerHeight);
-        const point = track.getPointAtLength(routeLength * fraction);
-        // The route is monotonic in Y: clip at the very same point used by the marker.
-        // Unlike dash lengths, this stays aligned under responsive SVG scaling.
-        clipArea.setAttribute('height', String(point.y));
-        traveler.setAttribute('cx', point.x);
-        traveler.setAttribute('cy', point.y);
-        traveler.style.opacity = fraction > 0 && fraction < 1 ? '1' : '0';
+        const drawnLength = routeLength * fraction;
+        const point = track.getPointAtLength(drawnLength);
+        // A single dash reveals the route with a round cap and leaves its glow unclipped.
+        drawn.setAttribute('stroke-dasharray', `${drawnLength} ${routeLength}`);
+        drawn.setAttribute('visibility', fraction > 0 ? 'visible' : 'hidden');
+        gradient.setAttribute('y1', String(point.y - 90));
+        gradient.setAttribute('y2', String(point.y));
         endpoint.classList.toggle('is-current', fraction >= 1);
         items.forEach((item, index) => item.classList.toggle('is-passed', geometry.points[index].y <= point.y));
     }
     function queueProgress() { if (frame === null) frame = requestAnimationFrame(updateProgress); }
     function layout() {
-        geometry = journeyGeometry(events.length, matchMedia('(max-width: 680px)').matches);
+        // SVG coordinates match CSS pixels, including the stroke and dash lengths.
+        const width = Math.max(1, canvas.clientWidth);
+        geometry = journeyGeometry(events.length, matchMedia('(max-width: 680px)').matches, width);
         canvas.style.setProperty('--journey-step', `${geometry.step}px`);
         canvas.style.setProperty('--journey-tail', `${geometry.tail}px`);
-        endpoint.style.left = `${geometry.endX / 10}%`;
-        svg.setAttribute('viewBox', `0 0 1000 ${geometry.height}`);
+        endpoint.style.left = `${geometry.endX}px`;
         track.setAttribute('d', geometry.path);
         progress.setAttribute('d', geometry.path);
-        items.forEach((item, index) => item.style.setProperty('--node-x', `${geometry.points[index].x / 10}%`));
+        glow.setAttribute('d', geometry.path);
+        items.forEach((item, index) => item.style.setProperty('--node-x', `${geometry.points[index].x}px`));
         routeLength = track.getTotalLength();
         queueProgress();
     }

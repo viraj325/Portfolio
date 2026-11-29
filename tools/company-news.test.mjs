@@ -114,7 +114,7 @@ test('mouse drag scrolls the timeline and suppresses the resulting card click', 
 });
 
 
-test('curved route keeps event anchors between panels and in chronological vertical order', () => {
+test('desktop route curves and mobile milestones share a straight vertical line', () => {
     const { points, height } = journeyGeometry(9);
     assert.equal(points.length, 9);
     assert.ok(points.every((point, index) => point.x > 370 && point.x < 630 && point.y > 0 && point.y < height && (index === 0 || point.y > points[index - 1].y)));
@@ -123,7 +123,9 @@ test('curved route keeps event anchors between panels and in chronological verti
         assert.ok(route.height - route.points.at(-1).y >= 240, 'current endpoint has a full event gap after the final node');
         assert.equal(route.height, 9 * route.step + route.tail);
     }
-    assert.ok(mobile.points.every(point => point.x < 150));
+    assert.match(mobile.path, /^M (\d+) 0 V (\d+)$/);
+    assert.equal(mobile.path, `M ${mobile.endX} 0 V ${mobile.height}`);
+    assert.ok(mobile.points.every(point => point.x === mobile.endX));
     assert.ok(mobile.height < height);
     assert.ok(!journeyGeometry(0).path.includes('NaN'));
 });

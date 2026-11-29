@@ -1391,6 +1391,11 @@
             margin-bottom: 96px;
         }
 
+        .companies-section,
+        .travel-section + .final-section {
+            padding-block-start: clamp(24px, 4vw, 48px);
+        }
+
         .companies-section h2 {
             font-size: 1.875rem;
             font-weight: 200;
