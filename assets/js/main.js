@@ -7,7 +7,6 @@ const themeToggle = document.getElementById('themeToggle');
         const terminalBody = document.getElementById('terminalBody');
         const typedText = document.getElementById('typedText');
         const cursor = document.getElementById('cursor');
-        const nfcCard = document.getElementById('nfcCard');
         const body = document.body;
         const heroQuote = document.getElementById('heroQuote');
 
@@ -278,17 +277,6 @@ const themeToggle = document.getElementById('themeToggle');
 
         window.portfolioMarketData = companyMarketData;
         const monthlyQuotePromise = loadMonthlyQuotes();
-
-        if (nfcCard) {
-            const query = window.location.search.slice(1);
-            const hasCardQuery = new URLSearchParams(window.location.search).has('card') ||
-                query.split(/[&=]/).includes('card');
-
-            if (hasCardQuery) {
-                nfcCard.hidden = false;
-                nfcCard.closest('.hero')?.classList.add('has-nfc-card');
-            }
-        }
 
         function terminalProducts() {
             return Array.from(document.querySelectorAll('#products .timeline-content'), card => ({

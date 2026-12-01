@@ -5,11 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Viraj Patel - Portfolio</title>
     <meta name="description" content="Software Engineer Portfolio">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://viraj325.github.io/Portfolio/">
+    <meta property="og:title" content="Viraj Patel - Portfolio">
+    <meta property="og:description" content="Explore my applications, career timeline, and travels.">
+    <meta property="og:image" content="https://viraj325.github.io/Portfolio/assets/share/portfolio-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta property="og:image:alt" content="Viraj Patel in a glowing copper signature inside amber rings with icons for travel, work, projects, movies, and quotes.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://viraj325.github.io/Portfolio/assets/share/portfolio-preview.jpg">
+    <meta name="twitter:image:alt" content="Viraj Patel in a glowing copper signature inside amber rings with icons for travel, work, projects, movies, and quotes.">
     <link rel="icon" type="image/svg+xml" href="assets/icons/terminal-favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="assets/styles/main.css?v=portfolio-os-paced-sequence">
+        <link rel="stylesheet" href="assets/styles/main.css?v=portfolio-share-preview">
     <style>
         :root {
             --amber-25: #fffbf0;
@@ -739,11 +751,6 @@
             text-align: center;
         }
 
-        .hero.has-nfc-card h1,
-        .hero.has-nfc-card .subtitle {
-            display: none;
-        }
-
         .profile-image {
             position: relative;
             display: inline-block;
@@ -768,149 +775,6 @@
             margin-bottom: 24px;
             letter-spacing: -0.025em;
             line-height: 1.1;
-        }
-
-        .nfc-card {
-            width: clamp(320px, calc(100vw - 32px), 420px);
-            aspect-ratio: 1.586 / 1;
-            margin: 24px auto 0;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: left;
-            border-radius: 18px;
-            border: 1px solid rgba(209, 213, 219, 0.16);
-            background: linear-gradient(135deg, #242b33, #1b2128);
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25), 0 0 20px rgba(203, 213, 225, 0.05);
-            color: #f8fafc;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.25s ease;
-        }
-
-        .nfc-card[hidden] {
-            display: none;
-        }
-
-        [data-theme="dark"] .nfc-card {
-            border-color: rgba(209, 213, 219, 0.16);
-            background: linear-gradient(135deg, #1e252d, #131922);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 22px rgba(203, 213, 225, 0.06);
-        }
-
-        .nfc-card-top,
-        .nfc-card-bottom {
-            position: relative;
-            z-index: 1;
-        }
-
-        .nfc-card-bottom {
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            gap: 18px;
-        }
-
-        .nfc-card-label {
-            display: block;
-            font-size: 0.66rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: rgba(203, 213, 225, 0.75);
-            margin-bottom: 14px;
-        }
-
-        .nfc-card-name {
-            display: block;
-            font-size: 1.24rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            line-height: 1.2;
-            color: #f8fafc;
-        }
-
-        .nfc-card-role {
-            display: block;
-            margin-top: 8px;
-            font-size: 0.84rem;
-            color: rgba(203, 213, 225, 0.7);
-            letter-spacing: 0;
-        }
-
-        .nfc-card-meta {
-            flex: 1;
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            gap: 18px;
-            font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-            font-size: 0.72rem;
-            color: rgba(203, 213, 225, 0.68);
-        }
-
-        [data-theme="dark"] .nfc-card-meta {
-            color: rgba(248, 245, 227, 0.62);
-        }
-
-        .nfc-card-chip {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 14px;
-            min-width: 60px;
-            border-radius: 6px;
-            border: 1px solid rgba(203, 213, 225, 0.24);
-            background: rgba(203, 213, 225, 0.08);
-            color: #f8fafc;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .nfc-card-chip:hover {
-            background: rgba(203, 213, 225, 0.14);
-            border-color: rgba(203, 213, 225, 0.36);
-        }
-
-        .nfc-card {
-            border: 1px solid rgba(203, 213, 225, 0.14);
-            background: linear-gradient(140deg, #22282f 0%, #13171c 38%, #1c242d 100%);
-            box-shadow: 0 32px 80px rgba(8, 15, 24, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 0 30px rgba(56, 189, 248, 0.06);
-            backdrop-filter: blur(8px);
-        }
-
-        [data-theme="light"] .nfc-card {
-            border-color: rgba(217, 119, 6, 0.2);
-            background:
-                linear-gradient(140deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 248, 236, 0.96) 54%, rgba(254, 243, 199, 0.88) 100%);
-            box-shadow: 0 26px 60px rgba(146, 64, 14, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
-            color: #111827;
-        }
-
-        [data-theme="light"] .nfc-card-label,
-        [data-theme="light"] .nfc-card-role,
-        [data-theme="light"] .nfc-card-meta {
-            color: rgba(75, 85, 99, 0.78);
-        }
-
-        [data-theme="light"] .nfc-card-name,
-        [data-theme="light"] .nfc-card-chip {
-            color: #111827;
-        }
-
-        [data-theme="light"] .nfc-card-chip {
-            border-color: rgba(217, 119, 6, 0.24);
-            background: rgba(255, 255, 255, 0.66);
-        }
-
-        [data-theme="light"] .nfc-card-chip:hover {
-            background: rgba(255, 247, 237, 0.92);
-            border-color: rgba(217, 119, 6, 0.38);
         }
 
         .terminal-cta {
@@ -1613,27 +1477,6 @@
             color: var(--text-secondary);
         }
 
-        .nfc-card-disclaimer {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(203, 213, 225, 0.6);
-            background: rgba(0, 0, 0, 0.2);
-            padding: 4px 8px;
-            border-radius: 4px;
-            backdrop-filter: blur(4px);
-        }
-
-        [data-theme="light"] .nfc-card-disclaimer {
-            color: rgba(120, 53, 15, 0.72);
-            background: rgba(255, 247, 237, 0.76);
-            border: 1px solid rgba(217, 119, 6, 0.18);
-        }
-
         @media (max-width: 768px) {
             .content {
                 padding: 64px 24px 40px;
@@ -1648,13 +1491,6 @@
             .hero .subtitle {
                 font-size: 1.25rem;
                 margin: 10px 0 0 0;
-            }
-
-            .nfc-card {
-                width: min(100%, 330px);
-                margin: 22px auto;
-                padding: 18px;
-                border-radius: 16px;
             }
 
             .section h2,
@@ -2288,22 +2124,6 @@
                     <span class="quote-author"></span>
                 </p>
                 -->
-                <div class="nfc-card" id="nfcCard" hidden>
-                    <span class="nfc-card-disclaimer">Opened via NFC</span>
-                    <div class="nfc-card-top">
-                        <span class="nfc-card-label">NFC Connect</span>
-                        <span class="nfc-card-name">Viraj Patel</span>
-                        <span class="nfc-card-role">Software Engineer</span>
-                    </div>
-                    <div class="nfc-card-bottom">
-                        <button class="nfc-card-chip">Save</button>
-                        <div class="nfc-card-meta">
-                            <span>viraj325</span>
-                        </div>
-                    </div>
-
-                </div>
-
                 <button class="terminal-cta" id="heroTerminalCTA" type="button" aria-label="Open terminal mode">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="4 17 10 11 4 5"></polyline>
@@ -2760,7 +2580,7 @@
         </div>
     </div>
 
-        <script src="assets/js/main.js?v=terminal-power-glow"></script>
+        <script src="assets/js/main.js?v=portfolio-share-preview"></script>
     <script type="text/plain" data-legacy-inline-script>
         const themeToggle = document.getElementById('themeToggle');
         const heroTerminalCTA = document.getElementById('heroTerminalCTA');
@@ -2769,7 +2589,6 @@
         const terminalBody = document.getElementById('terminalBody');
         const typedText = document.getElementById('typedText');
         const cursor = document.getElementById('cursor');
-        const nfcCard = document.getElementById('nfcCard');
         const body = document.body;
 
         let currentCommand = '';
@@ -2803,17 +2622,6 @@
                 note: 'Banking product infrastructure, compliance tooling, and delivery coordination.'
             }
         ];
-
-        if (nfcCard) {
-            const query = window.location.search.slice(1);
-            const hasCardQuery = new URLSearchParams(window.location.search).has('card') ||
-                query.split(/[&=]/).includes('card');
-
-            if (hasCardQuery) {
-                nfcCard.hidden = false;
-                nfcCard.closest('.hero')?.classList.add('has-nfc-card');
-            }
-        }
 
         const terminalCommands = {
             help: () => {
