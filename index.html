@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="assets/styles/main.css?v=2026-11-29-signature-default">
+        <link rel="stylesheet" href="assets/styles/main.css?v=section-spacing">
     <style>
         :root {
             --amber-25: #fffbf0;
@@ -725,6 +725,9 @@
         }
 
         .content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: clamp(48px, 8vw, 88px);
             position: relative;
             z-index: 10;
             max-width: 672px;
@@ -734,7 +737,6 @@
 
         .hero {
             text-align: center;
-            margin-bottom: 96px;
         }
 
         .hero.has-nfc-card h1,
@@ -1022,10 +1024,6 @@
             font-weight: 300;
         }
 
-        .section {
-            margin-bottom: 96px;
-        }
-
         .section h2 {
             font-size: 1.875rem;
             font-weight: 200;
@@ -1071,6 +1069,10 @@
             margin-bottom: 48px;
             cursor: pointer;
             transition: all 0.3s ease;
+        }
+
+        #products .timeline-item:last-child {
+            margin-bottom: 0;
         }
 
         .timeline-item:hover {
@@ -1253,10 +1255,6 @@
             letter-spacing: 0.025em;
         }
 
-        .travel-section {
-            margin-bottom: 96px;
-        }
-
         .travel-copy {
             margin-bottom: 28px;
         }
@@ -1344,14 +1342,6 @@
 
         .final-section h2 {
             margin-bottom: 32px;
-        }
-
-        .final-section.last-updated {
-            margin-top: 120px;
-        }
-
-        .companies-section {
-            margin-bottom: 96px;
         }
 
         .companies-section h2 {
@@ -1649,15 +1639,6 @@
                 padding: 64px 24px 40px;
             }
 
-            .hero {
-                margin-bottom: 48px;
-            }
-
-            .hero,
-            .section {
-                padding: 22px 8px;
-            }
-
             .hero h1 {
                 font-size: 2.5rem;
                 margin: 0;
@@ -1676,18 +1657,11 @@
                 border-radius: 16px;
             }
 
-            .section h2 {
+            .section h2,
+            .companies-section h2,
+            .final-section:not(.last-updated) h2 {
                 font-size: 1.5rem;
-                margin: 0 0 12px 0;
-                padding: 16px 0 8px 0;
-            }
-
-            .section {
-                margin-bottom: 34px;
-            }
-
-            .travel-section {
-                margin-bottom: 44px;
+                margin-bottom: 20px;
             }
 
             .travel-globe-wrap {
@@ -2594,8 +2568,10 @@
                     <span class="travel-place" data-travel-extra hidden>Chicago (Illinois)</span>
                     <span class="travel-place" data-travel-extra hidden>Nevada (Las Vegas)</span>
                     <span class="travel-place" data-travel-extra hidden>Bahamas</span>
-                    <button type="button" class="travel-place travel-more" id="travelMore" aria-expanded="false" aria-controls="travelPlaces travelMapPins" hidden>
-                        <span class="travel-more-label">Show 18 more</span>
+                    <span class="travel-place" data-travel-extra hidden>Niagara Falls</span>
+                    <span class="travel-place" data-travel-extra hidden>Toronto</span>
+                    <button type="button" class="travel-place travel-more" id="travelMore" aria-expanded="false" aria-controls="travelPlaces" hidden>
+                        <span class="travel-more-label">Show 20 more</span>
                         <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
                     </button>
                 </div>
@@ -2638,32 +2614,34 @@
                         </svg>
                     </div>
                     <div class="travel-globe-wrap travel-dotted-wrap" id="travelDottedMap" inert>
-                        <svg class="travel-globe" viewBox="60 26 900 452" role="group" aria-label="Dotted world map with pins for places visited" xmlns="http://www.w3.org/2000/svg">
-                            <image href="travel/images/world-dots.svg" width="1000" height="520" aria-hidden="true"/>
+                        <svg class="travel-globe" viewBox="60 26 900 452" role="group" aria-label="Dotted world map with yellow pins for destinations and orange dots for nearby regions" xmlns="http://www.w3.org/2000/svg">
+                            <image href="travel/images/world-dots.svg?v=ontario" width="1000" height="520" aria-hidden="true"/>
                             <g id="travelMapPins" class="travel-map-pins">
                                 <circle cx="524" cy="152" r="4" tabindex="0" role="img" aria-label="Venice"/>
                                 <circle cx="524" cy="136" r="4" tabindex="0" role="img" aria-label="Germany"/>
                                 <circle cx="508" cy="136" r="4" tabindex="0" role="img" aria-label="Belgium"/>
                                 <circle cx="780" cy="272" r="4" tabindex="0" role="img" aria-label="Phú Quốc"/>
                                 <circle cx="532" cy="168" r="4" tabindex="0" role="img" aria-label="Rome"/>
-                                <circle cx="508" cy="144" r="4" tabindex="0" role="img" aria-label="France" data-travel-extra hidden/>
-                                <circle cx="516" cy="152" r="4" tabindex="0" role="img" aria-label="Switzerland" data-travel-extra hidden/>
-                                <circle cx="309" cy="168" r="4" tabindex="0" role="img" aria-label="Ohio" data-travel-extra hidden/>
-                                <circle cx="303" cy="153" r="4" tabindex="0" role="img" aria-label="Michigan" data-travel-extra hidden/>
-                                <circle cx="336" cy="154" r="4" tabindex="0" role="img" aria-label="New York" data-travel-extra hidden/>
-                                <circle cx="326" cy="170" r="4" tabindex="0" role="img" aria-label="Philadelphia" data-travel-extra hidden/>
-                                <circle cx="337" cy="165" r="4" tabindex="0" role="img" aria-label="New Jersey" data-travel-extra hidden/>
-                                <circle cx="221" cy="176" r="4" tabindex="0" role="img" aria-label="San Francisco" data-travel-extra hidden/>
-                                <circle cx="292" cy="186" r="4" tabindex="0" role="img" aria-label="Tennessee" data-travel-extra hidden/>
-                                <circle cx="686" cy="227" r="4" tabindex="0" role="img" aria-label="Ahmedabad" data-travel-extra hidden/>
-                                <circle cx="692" cy="236" r="4" tabindex="0" role="img" aria-label="Baroda" data-travel-extra hidden/>
-                                <circle cx="274" cy="220" r="4" tabindex="0" role="img" aria-label="Cancun" data-travel-extra hidden/>
-                                <circle cx="804" cy="330" r="4" tabindex="0" role="img" aria-label="Bali" data-travel-extra hidden/>
-                                <circle cx="785" cy="298" r="4" tabindex="0" role="img" aria-label="Singapore" data-travel-extra hidden/>
-                                <circle cx="322" cy="180" r="4" tabindex="0" role="img" aria-label="Washington, DC" data-travel-extra hidden/>
-                                <circle cx="292" cy="165" r="4" tabindex="0" role="img" aria-label="Chicago (Illinois)" data-travel-extra hidden/>
-                                <circle cx="238" cy="181" r="4" tabindex="0" role="img" aria-label="Nevada (Las Vegas)" data-travel-extra hidden/>
-                                <circle cx="311" cy="211" r="4" tabindex="0" role="img" aria-label="Bahamas" data-travel-extra hidden/>
+                                <circle cx="508" cy="144" r="4" tabindex="0" role="img" aria-label="France"/>
+                                <circle cx="516" cy="152" r="4" tabindex="0" role="img" aria-label="Switzerland"/>
+                                <circle cx="309" cy="168" r="4" tabindex="0" role="img" aria-label="Ohio"/>
+                                <circle cx="303" cy="153" r="4" tabindex="0" role="img" aria-label="Michigan"/>
+                                <circle cx="336" cy="154" r="4" tabindex="0" role="img" aria-label="New York"/>
+                                <circle cx="326" cy="170" r="4" tabindex="0" role="img" aria-label="Philadelphia"/>
+                                <circle cx="337" cy="165" r="4" tabindex="0" role="img" aria-label="New Jersey"/>
+                                <circle cx="221" cy="176" r="4" tabindex="0" role="img" aria-label="San Francisco"/>
+                                <circle cx="292" cy="186" r="4" tabindex="0" role="img" aria-label="Tennessee"/>
+                                <circle cx="686" cy="227" r="4" tabindex="0" role="img" aria-label="Ahmedabad"/>
+                                <circle cx="692" cy="236" r="4" tabindex="0" role="img" aria-label="Baroda"/>
+                                <circle cx="272" cy="235" r="4" tabindex="0" role="img" aria-label="Cancun"/>
+                                <circle cx="802" cy="330" r="4" tabindex="0" role="img" aria-label="Bali"/>
+                                <circle cx="775" cy="306" r="4" tabindex="0" role="img" aria-label="Singapore"/>
+                                <circle cx="322" cy="180" r="4" tabindex="0" role="img" aria-label="Washington, DC"/>
+                                <circle cx="292" cy="165" r="4" tabindex="0" role="img" aria-label="Chicago (Illinois)"/>
+                                <circle cx="238" cy="181" r="4" tabindex="0" role="img" aria-label="Nevada (Las Vegas)"/>
+                                <circle cx="311" cy="211" r="4" tabindex="0" role="img" aria-label="Bahamas"/>
+                                <circle cx="319" cy="152" r="4" tabindex="0" role="img" aria-label="Niagara Falls"/>
+                                <circle cx="326" cy="146" r="4" tabindex="0" role="img" aria-label="Toronto"/>
                             </g>
                         </svg>
                         <span class="travel-pin-label" aria-hidden="true"></span>
@@ -2687,7 +2665,7 @@
         </div>
     </div>
 
-        <script src="assets/js/main.js?v=2026-11-29-travel-pin-morph"></script>
+        <script src="assets/js/main.js?v=travel-pins-independent"></script>
     <script type="text/plain" data-legacy-inline-script>
         const themeToggle = document.getElementById('themeToggle');
         const heroTerminalCTA = document.getElementById('heroTerminalCTA');

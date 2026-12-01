@@ -15,16 +15,16 @@ const themeToggle = document.getElementById('themeToggle');
         body.setAttribute('data-theme', savedTheme);
 
         const travelMore = document.getElementById('travelMore');
-        const extraTravelPins = document.querySelectorAll('#travel [data-travel-extra]');
-        if (travelMore && extraTravelPins.length) {
+        const extraTravelPlaces = document.querySelectorAll('#travelPlaces [data-travel-extra]');
+        if (travelMore && extraTravelPlaces.length) {
             const travelMoreLabel = travelMore.querySelector('.travel-more-label');
-            const extraPlaces = document.querySelectorAll('#travelPlaces [data-travel-extra]').length;
+            const extraPlaces = extraTravelPlaces.length;
             travelMore.hidden = false;
             travelMore.addEventListener('click', () => {
                 const expanded = travelMore.getAttribute('aria-expanded') === 'false';
                 travelMore.setAttribute('aria-expanded', String(expanded));
                 travelMoreLabel.textContent = expanded ? 'Show less' : `Show ${extraPlaces} more`;
-                for (const pin of extraTravelPins) pin.toggleAttribute('hidden', !expanded);
+                for (const place of extraTravelPlaces) place.toggleAttribute('hidden', !expanded);
             });
         }
 
