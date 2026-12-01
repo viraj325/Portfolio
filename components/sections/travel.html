@@ -34,14 +34,23 @@
                         <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
                     </button>
                 </div>
-                <label class="travel-map-selector" hidden>
-                    <span class="travel-map-choice travel-map-choice-dotted"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><circle cx="6" cy="6" r="1.5"/><circle cx="14" cy="6" r="1.5"/><circle cx="6" cy="14" r="1.5"/><circle cx="14" cy="14" r="1.5"/></svg> Dotted</span>
-                    <span class="travel-switch">
-                        <input type="checkbox" role="switch" id="travelMapSignature" checked aria-label="Signature map" aria-controls="travelSignatureMap travelDottedMap">
-                        <span class="travel-switch-track" aria-hidden="true"></span>
-                    </span>
-                    <span class="travel-map-choice travel-map-choice-signature"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 13c3-7 6-7 7-3s3 6 9-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Signature</span>
-                </label>
+                <div class="travel-map-controls" hidden>
+                    <button class="travel-globe-toggle" type="button" aria-label="Dotted globe" aria-pressed="false" aria-controls="travelAnimatedGlobe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <ellipse cx="12" cy="12" rx="4.5" ry="9"/>
+                            <path d="M3 12h18" stroke-linecap="round" stroke-dasharray=".1 2.9"/>
+                        </svg>
+                    </button>
+                    <label class="travel-map-selector">
+                        <span class="travel-map-choice travel-map-choice-dotted"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><circle cx="6" cy="6" r="1.5"/><circle cx="14" cy="6" r="1.5"/><circle cx="6" cy="14" r="1.5"/><circle cx="14" cy="14" r="1.5"/></svg> Dotted</span>
+                        <span class="travel-switch">
+                            <input type="checkbox" role="switch" id="travelMapSignature" checked aria-label="Signature map" aria-controls="travelSignatureMap travelDottedMap travelAnimatedGlobe">
+                            <span class="travel-switch-track" aria-hidden="true"></span>
+                        </span>
+                        <span class="travel-map-choice travel-map-choice-signature"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 13c3-7 6-7 7-3s3 6 9-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Signature</span>
+                    </label>
+                </div>
                 <div class="travel-map-stack">
                     <div class="travel-globe-wrap" id="travelSignatureMap">
                         <svg class="travel-globe" id="travelGlobe" viewBox="0 0 1000 520" role="img" aria-label="World map outlined in a warm orange glow" xmlns="http://www.w3.org/2000/svg">
@@ -104,6 +113,14 @@
                             </g>
                         </svg>
                         <span class="travel-pin-label" aria-hidden="true"></span>
+                    </div>
+                    <div class="travel-globe-wrap travel-animated-globe" id="travelAnimatedGlobe" inert>
+                        <canvas class="travel-globe-canvas" role="img" tabindex="0" aria-label="Dotted globe with highlighted travel destinations" aria-description="Drag or use the arrow keys to rotate."></canvas>
+                        <p class="travel-globe-status" role="status" hidden></p>
+                        <button class="travel-globe-motion" type="button" aria-label="Pause rotation" hidden>
+                            <svg class="travel-motion-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l8-5.5z"/></svg>
+                            <svg class="travel-motion-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="2.5" height="11" rx="1"/><rect x="11.5" y="4.5" width="2.5" height="11" rx="1"/></svg>
+                        </button>
                     </div>
                 </div>
                 <a class="show-more-btn travel-view-all-btn" href="travel/index.html" aria-label="View all travels">View all</a>

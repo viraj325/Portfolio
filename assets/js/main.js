@@ -28,21 +28,51 @@ const themeToggle = document.getElementById('themeToggle');
             });
         }
 
-        const travelMapSelector = document.querySelector('.travel-map-selector');
-        if (travelMapSelector) {
-            const mapSwitch = document.getElementById('travelMapSignature');
+        const travelMapControls = document.querySelector('.travel-map-controls');
+        const travelGlobeToggle = document.querySelector('.travel-globe-toggle');
+        if (travelMapControls) {
+            const signatureSwitch = document.getElementById('travelMapSignature');
             const mapStack = document.querySelector('.travel-map-stack');
             const signatureMap = document.getElementById('travelSignatureMap');
             const dottedMap = document.getElementById('travelDottedMap');
+            const globePanel = document.getElementById('travelAnimatedGlobe');
+            let showGlobe = false;
+            let startGlobe;
+            let setGlobeActive;
             const syncMap = () => {
-                const showSignature = mapSwitch.checked;
-                mapStack.classList.toggle('is-dotted', !showSignature);
-                signatureMap.inert = !showSignature;
-                dottedMap.inert = showSignature;
+                const flatMap = signatureSwitch.checked ? signatureMap : dottedMap;
+                const activePanel = showGlobe ? globePanel : flatMap;
+                for (const panel of mapStack.children) panel.inert = panel !== activePanel;
+                travelGlobeToggle.setAttribute('aria-pressed', String(showGlobe));
+                setGlobeActive?.(showGlobe);
+                if (showGlobe && !startGlobe) {
+                    const status = globePanel.querySelector('.travel-globe-status');
+                    status.textContent = 'Loading globe…';
+                    status.hidden = false;
+                    startGlobe = import('./travel-globe.js?v=tilt-reset')
+                        .then(({ createTravelGlobe }) => createTravelGlobe(globePanel, dottedMap))
+                        .then(setActive => {
+                            setGlobeActive = setActive;
+                            status.hidden = true;
+                            setActive(!globePanel.inert);
+                        })
+                        .catch(() => {
+                            status.textContent = 'Globe could not load. Select another map and try again.';
+                            startGlobe = null;
+                        });
+                }
             };
-            travelMapSelector.addEventListener('change', syncMap);
+            signatureSwitch.addEventListener('change', () => {
+                showGlobe = false;
+                syncMap();
+            });
+            travelGlobeToggle.addEventListener('click', () => {
+                showGlobe = !showGlobe;
+                signatureSwitch.checked = false;
+                syncMap();
+            });
             syncMap();
-            travelMapSelector.hidden = false;
+            travelMapControls.hidden = false;
         }
 
         const travelPinLabel = document.querySelector('.travel-pin-label');
@@ -84,7 +114,8 @@ const themeToggle = document.getElementById('themeToggle');
             }
             window.addEventListener('resize', positionPinLabel);
             travelMore?.addEventListener('click', hidePinLabel);
-            travelMapSelector?.addEventListener('change', hidePinLabel);
+            travelMapControls?.addEventListener('change', hidePinLabel);
+            travelGlobeToggle?.addEventListener('click', hidePinLabel);
         }
 
         const quotes = [
@@ -273,7 +304,7 @@ const themeToggle = document.getElementById('themeToggle');
             version: () => {
                 printLines([
                     'Portfolio CLI v1.4.0',
-                    'Last updated: November 30, 2026',
+                    'Last updated: December 1, 2026',
                     'Build: scroll-drawn career pathway, branded company views, monthly overviews and stock snapshots',
                     'Products: Loop Safety, Ghost Finance Terminal, Presence, Seed',
                     'Timeline: company-news/index.html — curved pathway with scroll-revealed event panels',
