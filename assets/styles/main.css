@@ -1203,6 +1203,100 @@
             letter-spacing: 0.025em;
         }
 
+        #products .timeline {
+            --product-rail: clamp(8px, 1.5vw, 18px);
+            --product-card-gap: clamp(14px, 2vw, 22px);
+            --product-card-padding: clamp(12px, 2vw, 18px);
+            --product-marker-y: calc(var(--product-card-padding) + 14px);
+        }
+
+        #products .timeline::before { content: none; }
+
+        #products .timeline-item {
+            padding-left: calc(var(--product-rail) + 15px);
+            margin-bottom: var(--product-card-gap);
+        }
+
+        #products .timeline-item:hover { transform: none; }
+
+        #products .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: var(--product-rail);
+            top: var(--product-marker-y);
+            bottom: calc(-1 * (var(--product-card-gap) + var(--product-marker-y)));
+            width: 1px;
+            background: var(--border-primary);
+        }
+
+        #products .timeline-dot {
+            top: calc(var(--product-marker-y) - 5.5px);
+            left: calc(var(--product-rail) - 5px);
+            z-index: 1;
+            width: 11px;
+            height: 11px;
+            border-width: 2px;
+        }
+
+        #products .timeline-content { padding: var(--product-card-padding); }
+
+        #products .timeline-header {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 2px 12px;
+            margin-bottom: 6px;
+        }
+
+        #products .timeline-title { font-size: 1.125rem; }
+
+        .product-meta {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+        }
+
+        .product-status,
+        #products .timeline-period { font-size: .75rem; }
+
+        .product-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-secondary);
+        }
+
+        .product-status::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+        }
+
+        #products .timeline-description {
+            margin-bottom: 8px;
+            font-size: .9375rem;
+            line-height: 1.55;
+            letter-spacing: .01em;
+        }
+
+        #products .achievements { gap: 3px; }
+        #products .achievement::before { width: 4px; height: 4px; margin-right: 8px; }
+        #products .achievement span { font-size: .8125rem; }
+
+        .product-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            margin-top: 3px;
+            color: var(--accent-primary);
+            font-size: .8125rem;
+            text-underline-offset: 3px;
+        }
+
         .skills-list {
             display: flex;
             flex-direction: column;

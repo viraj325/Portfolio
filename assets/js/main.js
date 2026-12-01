@@ -140,14 +140,10 @@ const themeToggle = document.getElementById('themeToggle');
         }
 
         const quotes = [
-            { text: 'The impediment to action advances action. What stands in the way becomes the way.', author: 'Marcus Aurelius' },
-            { text: 'No man is free who is not master of himself.', author: 'Epictetus' },
-            { text: 'Luck is what happens when preparation meets opportunity.', author: 'Seneca' },
-            { text: 'He who has a why to live can bear almost any how.', author: 'Friedrich Nietzsche' },
-            { text: 'Act as if what you do makes a difference. It does.', author: 'William James' },
-            { text: 'The only journey is the one within.', author: 'Rainer Maria Rilke' },
-            { text: 'Life shrinks or expands in proportion to one’s courage.', author: 'Anaïs Nin' },
-            { text: 'It is never too late to be what you might have been.', author: 'George Eliot' }
+            { text: 'We used to look up and wonder at our place in the stars.', author: 'Cooper, Interstellar' },
+            { text: 'We accept the reality of the world with which we’re presented.', author: 'Christof, The Truman Show' },
+            { text: 'The eternal silence of these infinite spaces frightens me.', author: 'Blaise Pascal, Pensées' },
+            { text: 'And if thou gaze long into an abyss, the abyss will also gaze into thee.', author: 'Friedrich Nietzsche, Beyond Good and Evil' }
         ];
 
         if (heroQuote) {
