@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="assets/styles/main.css?v=terminal-amber">
+        <link rel="stylesheet" href="assets/styles/main.css?v=portfolio-os-paced-sequence">
     <style>
         :root {
             --amber-25: #fffbf0;
@@ -2219,6 +2219,28 @@
         </div>
 
         <div class="terminal-overlay hidden" id="terminalOverlay" aria-hidden="true">
+            <div class="terminal-power-screen" aria-hidden="true">
+                <div class="terminal-power-panel terminal-boot-panel">
+                    <p class="terminal-power-kicker"><span></span> System startup</p>
+                    <p class="terminal-power-title">Booting Portfolio OS</p>
+                    <ul class="terminal-power-log">
+                        <li><code>01</code> Initializing terminal <span>OK</span></li>
+                        <li><code>02</code> Loading portfolio modules <span>OK</span></li>
+                        <li><code>03</code> Starting command shell <span>READY</span></li>
+                    </ul>
+                    <div class="terminal-power-progress"></div>
+                </div>
+                <div class="terminal-power-panel terminal-off-panel">
+                    <p class="terminal-power-kicker"><span></span> System shutdown</p>
+                    <p class="terminal-power-title">Powering off</p>
+                    <ul class="terminal-power-log">
+                        <li><code>01</code> Closing command shell <span>OK</span></li>
+                        <li><code>02</code> Ending terminal session <span>OK</span></li>
+                        <li><code>03</code> Returning to portfolio <span>READY</span></li>
+                    </ul>
+                    <div class="terminal-power-progress"></div>
+                </div>
+            </div>
             <div class="terminal-window" role="dialog" aria-modal="true" aria-label="Terminal mode">
                 <div class="terminal-titlebar">
                     <div class="terminal-circles" aria-hidden="true">
@@ -2736,7 +2758,7 @@
         </div>
     </div>
 
-        <script src="assets/js/main.js?v=terminal-current-site"></script>
+        <script src="assets/js/main.js?v=terminal-power-glow"></script>
     <script type="text/plain" data-legacy-inline-script>
         const themeToggle = document.getElementById('themeToggle');
         const heroTerminalCTA = document.getElementById('heroTerminalCTA');

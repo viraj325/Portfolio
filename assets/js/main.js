@@ -2,6 +2,8 @@ const themeToggle = document.getElementById('themeToggle');
         const heroTerminalCTA = document.getElementById('heroTerminalCTA');
         const terminalClose = document.getElementById('terminalClose');
         const terminalOverlay = document.getElementById('terminalOverlay');
+        const terminalWindow = terminalOverlay.querySelector('.terminal-window');
+        const terminalBackground = document.querySelectorAll('.content, .control-bar');
         const terminalBody = document.getElementById('terminalBody');
         const typedText = document.getElementById('typedText');
         const cursor = document.getElementById('cursor');
@@ -571,29 +573,61 @@ const themeToggle = document.getElementById('themeToggle');
             printNext();
         }
 
+        let terminalTransition = 0;
+
+        function runTerminalTransition(phase, animationName, complete) {
+            const revision = ++terminalTransition;
+            terminalOverlay.classList.remove('is-booting', 'is-powering-off');
+            terminalOverlay.classList.add(phase);
+            const animation = terminalWindow.getAnimations?.().find(item => item.animationName === animationName);
+            const finish = () => {
+                if (revision !== terminalTransition) return;
+                terminalOverlay.classList.remove(phase);
+                complete();
+            };
+            if (animation) animation.finished.then(finish, finish);
+            else finish();
+        }
+
         function openTerminal() {
+            if (!terminalOverlay.classList.contains('hidden')) return;
             body.classList.add('terminal-open');
+            for (const element of terminalBackground) element.inert = true;
+            terminalWindow.inert = true;
             terminalOverlay.classList.remove('hidden');
             terminalOverlay.setAttribute('aria-hidden', 'false');
-            if (window.innerWidth > 640) terminalInput?.focus({ preventScroll: true });
-            if (!terminalBody.innerHTML.trim()) {
-                printLines([
-                    '<span class="terminal-command">viraj@portfolio:~$ whoami</span>',
-                    'Viraj Patel · Senior Software Engineer',
-                    '',
-                    '<span class="terminal-command">viraj@portfolio:~$ ls</span>',
-                    '<span class="tag">products</span> <span class="tag">timeline</span> <span class="tag">traveling</span> <span class="tag">contact</span>',
-                    '',
-                    'Type <span class="tag">help</span> for all commands.'
-                ]);
-            }
+            runTerminalTransition('is-booting', 'terminal-boot', () => {
+                terminalWindow.inert = false;
+                if (window.innerWidth > 640) terminalInput?.focus({ preventScroll: true });
+                else terminalClose.focus({ preventScroll: true });
+                if (!terminalBody.innerHTML.trim()) {
+                    printLines([
+                        '<span class="terminal-command">viraj@portfolio:~$ whoami</span>',
+                        'Viraj Patel · Senior Software Engineer',
+                        '',
+                        '<span class="terminal-command">viraj@portfolio:~$ ls</span>',
+                        '<span class="tag">products</span> <span class="tag">timeline</span> <span class="tag">traveling</span> <span class="tag">contact</span>',
+                        '',
+                        'Type <span class="tag">help</span> for all commands.'
+                    ]);
+                }
+            });
         }
 
         function closeTerminal() {
-            body.classList.remove('terminal-open');
-            terminalOverlay.classList.add('hidden');
+            if (terminalOverlay.classList.contains('hidden') || terminalOverlay.classList.contains('is-powering-off')) return;
+            const clip = getComputedStyle(terminalWindow).clipPath;
+            terminalWindow.style.setProperty('--terminal-off-clip', clip === 'none' ? 'inset(0)' : clip);
+            body.classList.add('terminal-shutting-down');
+            terminalWindow.inert = true;
             terminalOverlay.setAttribute('aria-hidden', 'true');
-            heroTerminalCTA?.focus();
+            runTerminalTransition('is-powering-off', 'terminal-power-off', () => {
+                terminalOverlay.classList.add('hidden');
+                terminalWindow.style.removeProperty('--terminal-off-clip');
+                body.classList.remove('terminal-open', 'terminal-shutting-down');
+                for (const element of terminalBackground) element.inert = false;
+                heroTerminalCTA?.focus({ preventScroll: true });
+            });
         }
 
         function handleCommand(command) {
@@ -675,7 +709,7 @@ const themeToggle = document.getElementById('themeToggle');
         }
 
         function handleKeyDown(event) {
-            if (terminalOverlay.classList.contains('hidden')) return;
+            if (terminalOverlay.classList.contains('hidden') || terminalWindow.inert) return;
             if (event.target.closest?.('input, button, a') || event.ctrlKey || event.metaKey || event.altKey) return;
 
             if (event.key === 'Enter') {

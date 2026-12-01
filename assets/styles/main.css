@@ -1703,7 +1703,7 @@
             border-radius: 999px;
             background: color-mix(in srgb, var(--text-primary) 18%, var(--bg-primary));
             pointer-events: none;
-            transition: background-color .28s ease;
+            transition: background-color .28s ease, box-shadow .32s ease;
         }
 
         .travel-switch-track::after {
@@ -1719,8 +1719,15 @@
             transition: transform .28s cubic-bezier(.24, .7, .24, 1);
         }
 
-        .travel-switch input:checked + .travel-switch-track { background: var(--accent-primary); }
-        .travel-switch input:checked + .travel-switch-track::after { transform: translateX(18px); }
+        .travel-switch input:checked + .travel-switch-track {
+            background: linear-gradient(115deg, #c96927, #ffb76b 48%, #f7893d 77%, #bd5725);
+            box-shadow: 0 0 4px #f7893d80, 0 0 14px #f7893d5c, inset 0 0 6px #ffcf9c66;
+        }
+
+        .travel-switch input:checked + .travel-switch-track::after {
+            background: #fff4e6;
+            transform: translateX(18px);
+        }
         .travel-switch input:focus-visible + .travel-switch-track {
             outline: 2px solid var(--accent-primary);
             outline-offset: 3px;
@@ -3044,3 +3051,204 @@
 #terminalOverlay .typed-text { color: var(--terminal-ink); }
 #terminalOverlay .cursor { background: var(--terminal-yellow); }
 #terminalOverlay ::selection { color: var(--bg-primary); background: var(--terminal-yellow); }
+
+.terminal-power-screen { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+    #terminalOverlay.is-booting {
+        --power-duration: 3s;
+        animation: terminal-veil-in var(--power-duration) linear both;
+    }
+
+    #terminalOverlay.is-powering-off {
+        --power-duration: 2.25s;
+        animation: terminal-veil-out var(--power-duration) linear both;
+    }
+
+    #terminalOverlay:is(.is-booting, .is-powering-off) {
+        background: radial-gradient(ellipse at 50% 47%, #211003, #0c0705 62%, #060405);
+    }
+
+    #terminalOverlay.is-booting .terminal-window {
+        animation: terminal-boot var(--power-duration) cubic-bezier(.25, .7, .25, 1) both;
+    }
+
+    #terminalOverlay.is-powering-off .terminal-window {
+        animation: terminal-power-off var(--power-duration) cubic-bezier(.4, 0, .35, 1) both;
+    }
+
+    #terminalOverlay:is(.is-booting, .is-powering-off) .terminal-power-screen {
+        display: grid;
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        place-items: center;
+        padding: 24px;
+        pointer-events: none;
+        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        background: repeating-linear-gradient(0deg, transparent 0 5px, #ffb76b06 5px 6px);
+    }
+
+    #terminalOverlay.is-booting .terminal-power-screen { animation: terminal-boot-screen var(--power-duration) ease both; }
+    #terminalOverlay.is-powering-off .terminal-power-screen { animation: terminal-off-screen var(--power-duration) ease both; }
+
+    .terminal-power-panel {
+        width: min(100%, 460px);
+        min-width: 0;
+        padding: clamp(20px, 4vw, 32px);
+        border: 1px solid #f7893d4c;
+        border-radius: 10px;
+        background: linear-gradient(140deg, #241407, #100b08);
+        box-shadow: 0 18px 65px #0008, inset 0 0 24px #f7893d0b;
+        color: #ffdab5;
+    }
+
+    #terminalOverlay.is-booting .terminal-off-panel,
+    #terminalOverlay.is-powering-off .terminal-boot-panel { display: none; }
+
+    .terminal-power-kicker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #f7a45e;
+        font-size: .68rem;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+    }
+
+    .terminal-power-kicker > span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #ffc383;
+        box-shadow: 0 0 10px #f7893db3;
+    }
+
+    .terminal-power-title {
+        margin-top: 12px;
+        color: #ffddb7;
+        font-size: clamp(1.15rem, 4vw, 1.65rem);
+        letter-spacing: -.035em;
+    }
+
+    .terminal-power-log {
+        margin-top: 22px;
+        list-style: none;
+        color: #e7b58a;
+        font-size: clamp(.66rem, 2.4vw, .8rem);
+    }
+
+    .terminal-power-log li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 8px;
+        margin-block: 9px;
+        animation: terminal-log-arrive .27s ease both;
+    }
+
+    .terminal-power-log code { color: #d79054; }
+    .terminal-power-log li > span { color: #ffd180; font-size: .66rem; letter-spacing: .05em; }
+    .terminal-boot-panel li:nth-child(1) { animation-delay: .54s; }
+    .terminal-boot-panel li:nth-child(2) { animation-delay: 1.04s; }
+    .terminal-boot-panel li:nth-child(3) { animation-delay: 1.57s; }
+    .terminal-off-panel li:nth-child(1) { animation-delay: .51s; }
+    .terminal-off-panel li:nth-child(2) { animation-delay: .84s; }
+    .terminal-off-panel li:nth-child(3) { animation-delay: 1.17s; }
+
+    .terminal-power-progress {
+        height: 2px;
+        margin-top: 22px;
+        border-radius: 999px;
+        background: #f7893d2b;
+    }
+
+    .terminal-power-progress::after {
+        content: '';
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #d96c2b, #ffb76b, #ffdb9c);
+        box-shadow: 0 0 12px #f7893da6;
+        transform-origin: left;
+        animation: terminal-power-progress 1.65s .45s ease-in-out both;
+    }
+
+    .terminal-off-panel .terminal-power-progress::after { animation-duration: 1.06s; animation-delay: .45s; }
+
+    #terminalOverlay:is(.is-booting, .is-powering-off)::after {
+        content: '';
+        position: absolute;
+        inset: calc(50% - 1px) 0 auto;
+        z-index: 5;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #e77f38 18%, #ffca86 50%, #e77f38 82%, transparent);
+        box-shadow: 0 0 14px #f7893d99;
+        pointer-events: none;
+    }
+
+    #terminalOverlay.is-booting::after { animation: terminal-ignition var(--power-duration) ease both; }
+    #terminalOverlay.is-powering-off::after { animation: terminal-extinction var(--power-duration) ease both; }
+
+    body:has(#terminalOverlay.is-booting) :is(.content, .gradient-bg) {
+        transition: opacity .23s ease, filter .23s ease;
+    }
+
+    body.terminal-open.terminal-shutting-down :is(.content, .gradient-bg) {
+        opacity: 1;
+        filter: none;
+        transition: opacity .34s ease 1.91s, filter .34s ease 1.91s;
+    }
+
+    @keyframes terminal-veil-in { 0% { opacity: 0; } 10%, 100% { opacity: 1; } }
+    @keyframes terminal-veil-out { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+
+    @keyframes terminal-boot {
+        0%, 73% { clip-path: inset(calc(50% - 1px) 0); opacity: 0; }
+        81% { opacity: .68; }
+        100% { clip-path: inset(0); opacity: 1; }
+    }
+
+    @keyframes terminal-power-off {
+        0% { clip-path: var(--terminal-off-clip, inset(0)); opacity: 1; }
+        18% { clip-path: inset(calc(50% - 1px) 0); opacity: .7; }
+        25%, 100% { clip-path: inset(50%); opacity: 0; }
+    }
+
+    @keyframes terminal-boot-screen {
+        0%, 11% { opacity: 0; transform: translateY(6px); }
+        24%, 68% { opacity: 1; transform: translateY(0); }
+        80%, 100% { opacity: 0; transform: translateY(-5px); }
+    }
+
+    @keyframes terminal-off-screen {
+        0%, 16% { opacity: 0; transform: translateY(6px); }
+        30%, 72% { opacity: 1; transform: translateY(0); }
+        86%, 100% { opacity: 0; transform: translateY(-5px); }
+    }
+
+    @keyframes terminal-log-arrive {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes terminal-power-progress {
+        0% { transform: scaleX(0); }
+        32% { transform: scaleX(.33); }
+        66% { transform: scaleX(.82); }
+        100% { transform: scaleX(1); }
+    }
+
+    @keyframes terminal-ignition {
+        0% { opacity: 0; transform: scaleX(.06); }
+        9% { opacity: .65; transform: scaleX(1); }
+        18%, 100% { opacity: 0; transform: scaleX(1); }
+    }
+
+    @keyframes terminal-extinction {
+        0%, 17%, 74% { opacity: 0; transform: scaleX(1); }
+        82% { opacity: .6; transform: scaleX(.84); }
+        92%, 100% { opacity: 0; transform: scaleX(.06); }
+    }
+}
