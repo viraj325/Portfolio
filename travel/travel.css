@@ -128,32 +128,10 @@
 .travel-stop time { color: var(--text-secondary); font-size: .8rem; }
 .travel-stop h2 { margin: 4px 0 0; font-size: clamp(1.2rem, 3vw, 1.65rem); font-weight: 400; }
 
-.travel-destinations { margin-top: 48px; }
-.travel-destinations h2 { margin-bottom: 16px; font-weight: 400; }
-.travel-destinations ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.travel-destinations .travel-place {
-    flex-direction: column;
-    align-items: flex-start;
-    border-radius: 12px;
-    gap: 3px;
-}
-
-.travel-destinations time {
-    color: var(--text-tertiary);
-    font-size: .72rem;
-    letter-spacing: normal;
-    text-transform: none;
-}
-
 .travel-credits { margin-top: 48px; color: var(--text-secondary); font-size: .78rem; line-height: 1.65; }
+.travel-photo-credits { margin-top: 14px; }
+.travel-photo-credits summary { cursor: pointer; }
+.travel-photo-credits ul { margin-top: 8px; padding-inline-start: 18px; }
 
 @media (max-width: 680px) {
     .travel-timeline { --track-x: 10px; }

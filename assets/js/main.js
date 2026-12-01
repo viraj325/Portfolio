@@ -14,6 +14,50 @@ const themeToggle = document.getElementById('themeToggle');
         const savedTheme = localStorage.getItem('theme') || 'light';
         body.setAttribute('data-theme', savedTheme);
 
+        for (const disclosure of document.querySelectorAll('[data-product-disclosure]')) {
+            const summary = disclosure.querySelector(':scope > summary');
+            const content = disclosure.querySelector(':scope > .product-disclosure-content');
+            if (!content.getAnimations) continue;
+
+            disclosure.classList.add('is-enhanced');
+            disclosure.classList.toggle('is-expanded', disclosure.open);
+            let revision = 0;
+            summary.addEventListener('click', event => {
+                event.preventDefault();
+                const transitionRevision = ++revision;
+                const opening = !disclosure.classList.contains('is-expanded');
+                if (!disclosure.open) {
+                    disclosure.open = true;
+                    // Give the browser the collapsed layout before expanding the grid row.
+                    content.getBoundingClientRect();
+                }
+
+                disclosure.classList.toggle('is-expanded', opening);
+                content.inert = !opening;
+                if (opening) return;
+
+                Promise.allSettled(content.getAnimations().map(animation => animation.finished)).then(() => {
+                    if (transitionRevision === revision) disclosure.open = false;
+                });
+            });
+        }
+
+        for (const overview of document.querySelectorAll('.product-overview')) {
+            const toggle = overview.querySelector('.product-overview-toggle');
+            const label = toggle.querySelector('span');
+            const product = overview.closest('.timeline-content').querySelector('.timeline-title').textContent;
+            overview.classList.add('is-enhanced');
+            toggle.setAttribute('aria-label', `Read more about ${product}`);
+            toggle.hidden = false;
+            toggle.addEventListener('click', () => {
+                const expanded = toggle.getAttribute('aria-expanded') === 'false';
+                const action = expanded ? 'Read less' : 'Read more';
+                toggle.setAttribute('aria-expanded', String(expanded));
+                toggle.setAttribute('aria-label', `${action} about ${product}`);
+                label.textContent = action;
+            });
+        }
+
         const collaborationForm = document.getElementById('collaborationForm');
         const contactEmail = document.querySelector('.contact-item[href^="mailto:"]');
         if (collaborationForm && contactEmail) {
@@ -70,7 +114,7 @@ const themeToggle = document.getElementById('themeToggle');
                     const status = globePanel.querySelector('.travel-globe-status');
                     status.textContent = 'Loading globe…';
                     status.hidden = false;
-                    startGlobe = import('./travel-globe.js?v=tilt-reset')
+                    startGlobe = import('./travel-globe.js?v=smooth-place-chips')
                         .then(({ createTravelGlobe }) => createTravelGlobe(globePanel, dottedMap))
                         .then(setActive => {
                             setGlobeActive = setActive;
@@ -281,8 +325,7 @@ const themeToggle = document.getElementById('themeToggle');
                     '  Email: virajpatel325@gmail.com',
                     '  GitHub: https://github.com/viraj325',
                     '  LinkedIn: https://www.linkedin.com/in/viraj-patel-b9baa3143/',
-                    '  Xbox: viraj325 — https://www.xbox.com/play/user/viraj325',
-                    '  Location: Columbus, OH'
+                    '  Xbox: viraj325 — https://www.xbox.com/play/user/viraj325'
                 ]);
             },
             products: () => {

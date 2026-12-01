@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="assets/styles/main.css?v=compact-product-timeline">
+        <link rel="stylesheet" href="assets/styles/main.css?v=product-overview-preview">
     <style>
         :root {
             --amber-25: #fffbf0;
@@ -727,7 +727,7 @@
         .content {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
-            row-gap: clamp(56px, calc(8vw + 8px), 96px);
+            row-gap: clamp(64px, calc(8.5vw + 10px), 108px);
             position: relative;
             z-index: 10;
             max-width: 672px;
@@ -2274,7 +2274,6 @@
                     <div class="nfc-card-bottom">
                         <button class="nfc-card-chip">Save</button>
                         <div class="nfc-card-meta">
-                            <span>Columbus, OH</span>
                             <span>viraj325</span>
                         </div>
                     </div>
@@ -2336,14 +2335,6 @@
                         </svg>
                         <span>Xbox · viraj325</span>
                     </a>
-
-                    <div class="contact-item location">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                            <circle cx="12" cy="10" r="3"></circle>
-                        </svg>
-                        <span>Columbus, OH</span>
-                    </div>
                 </div>
             </section>
 
@@ -2423,15 +2414,12 @@
                     <span class="travel-place">Rome</span>
                     <span class="travel-place" data-travel-extra hidden>France</span>
                     <span class="travel-place" data-travel-extra hidden>Switzerland</span>
-                    <span class="travel-place" data-travel-extra hidden>Ohio</span>
                     <span class="travel-place" data-travel-extra hidden>Michigan</span>
                     <span class="travel-place" data-travel-extra hidden>New York</span>
                     <span class="travel-place" data-travel-extra hidden>Philadelphia</span>
                     <span class="travel-place" data-travel-extra hidden>New Jersey</span>
                     <span class="travel-place" data-travel-extra hidden>San Francisco</span>
                     <span class="travel-place" data-travel-extra hidden>Tennessee</span>
-                    <span class="travel-place" data-travel-extra hidden>Ahmedabad</span>
-                    <span class="travel-place" data-travel-extra hidden>Baroda</span>
                     <span class="travel-place" data-travel-extra hidden>Cancun</span>
                     <span class="travel-place" data-travel-extra hidden>Bali</span>
                     <span class="travel-place" data-travel-extra hidden>Singapore</span>
@@ -2442,7 +2430,7 @@
                     <span class="travel-place" data-travel-extra hidden>Niagara Falls</span>
                     <span class="travel-place" data-travel-extra hidden>Toronto</span>
                     <button type="button" class="travel-place travel-more" id="travelMore" aria-expanded="false" aria-controls="travelPlaces" hidden>
-                        <span class="travel-more-label">Show 20 more</span>
+                        <span class="travel-more-label">Show 17 more</span>
                         <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
                     </button>
                 </div>
@@ -2504,15 +2492,12 @@
                                 <circle cx="532" cy="168" r="4" tabindex="0" role="img" aria-label="Rome"/>
                                 <circle cx="508" cy="144" r="4" tabindex="0" role="img" aria-label="France"/>
                                 <circle cx="516" cy="152" r="4" tabindex="0" role="img" aria-label="Switzerland"/>
-                                <circle cx="309" cy="168" r="4" tabindex="0" role="img" aria-label="Ohio"/>
                                 <circle cx="303" cy="153" r="4" tabindex="0" role="img" aria-label="Michigan"/>
                                 <circle cx="336" cy="154" r="4" tabindex="0" role="img" aria-label="New York"/>
                                 <circle cx="326" cy="170" r="4" tabindex="0" role="img" aria-label="Philadelphia"/>
                                 <circle cx="337" cy="165" r="4" tabindex="0" role="img" aria-label="New Jersey"/>
                                 <circle cx="221" cy="176" r="4" tabindex="0" role="img" aria-label="San Francisco"/>
                                 <circle cx="292" cy="186" r="4" tabindex="0" role="img" aria-label="Tennessee"/>
-                                <circle cx="686" cy="227" r="4" tabindex="0" role="img" aria-label="Ahmedabad"/>
-                                <circle cx="692" cy="236" r="4" tabindex="0" role="img" aria-label="Baroda"/>
                                 <circle cx="272" cy="235" r="4" tabindex="0" role="img" aria-label="Cancun"/>
                                 <circle cx="802" cy="330" r="4" tabindex="0" role="img" aria-label="Bali"/>
                                 <circle cx="775" cy="306" r="4" tabindex="0" role="img" aria-label="Singapore"/>
@@ -2528,6 +2513,7 @@
                     </div>
                     <div class="travel-globe-wrap travel-animated-globe" id="travelAnimatedGlobe" inert>
                         <canvas class="travel-globe-canvas" role="img" tabindex="0" aria-label="Dotted globe with highlighted travel destinations" aria-description="Drag or use the arrow keys to rotate."></canvas>
+                        <span class="travel-globe-chip" aria-hidden="true"></span>
                         <p class="travel-globe-status" role="status" hidden></p>
                         <button class="travel-globe-motion" type="button" aria-label="Pause rotation" hidden>
                             <svg class="travel-motion-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l8-5.5z"/></svg>
@@ -2541,98 +2527,149 @@
             <!-- Application Products Section -->
             <section class="section" id="products">
                 <h2><span class="accent">Application</span> Products</h2>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="timeline-title">Loop Safety</h3>
-                                <div class="product-meta">
-                                    <span class="product-status">Active</span>
-                                    <span class="timeline-period">2025 - Present</span>
+                <details class="products-deck" data-product-disclosure>
+                    <summary class="products-deck-toggle">
+                        <span class="products-deck-preview">
+                            <span class="products-deck-preview-inner">
+                                <span class="products-deck-preview-heading">
+                                    <span class="products-deck-title">Seed</span>
+                                    <span class="product-meta">
+                                        <span class="product-status">Active</span>
+                                        <span class="timeline-period">2026 - Present</span>
+                                    </span>
+                                </span>
+                                <span class="products-deck-description">A calm, local-first startup intelligence app for founders and startup explorers.</span>
+                            </span>
+                        </span>
+                        <span class="products-deck-closed">View all 4 products</span>
+                        <span class="products-deck-open">Collapse products</span>
+                        <svg class="product-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                    </summary>
+                    <div class="product-disclosure-content">
+                        <div class="product-disclosure-inner">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-header">
+                                            <h3 class="timeline-title">Loop Safety</h3>
+                                            <div class="product-meta">
+                                                <span class="product-status">Active</span>
+                                                <span class="timeline-period">2025 - Present</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-overview">
+                                            <div class="product-overview-text" id="overview-loop-safety">
+                                                <p class="timeline-description">
+                                                    Loop is a location based safety application that helps users stay safe by providing real-time alerts and safety tips based on their location.
+                                                    With a community driven approach, Loop empowers users to share safety information and stay informed about potential risks in their area.
+                                                </p>
+                                            </div>
+                                            <button class="product-overview-toggle" type="button" aria-expanded="false" aria-controls="overview-loop-safety" hidden>
+                                                <span>Read more</span> <svg class="product-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                                            </button>
+                                        </div>
+
+                                        <div class="achievements">
+                                            <div class="achievement">
+                                                <span>Currently in development</span>
+                                            </div>
+                                            <div class="achievement">
+                                                <span>Will be available in App Store and Google Play</span>
+                                            </div>
+                                        </div>
+
+                                        <a class="product-link" href="https://www.loopsafety.online">View Loop Safety</a>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-header">
+                                            <h3 class="timeline-title">Ghost Finance Terminal</h3>
+                                            <div class="product-meta">
+                                                <span class="product-status">Active</span>
+                                                <span class="timeline-period">2026 - Present</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-overview">
+                                            <div class="product-overview-text" id="overview-ghost-finance-terminal">
+                                                <p class="timeline-description">
+                                                    A CLI-first financial terminal designed for traders and investors. Ghost Finance Terminal provides real-time market data, news, sentiment analysis, insider trading insights, terminal-native charts, and AI-powered research through an Orb AI watchlist.
+                                                </p>
+                                            </div>
+                                            <button class="product-overview-toggle" type="button" aria-expanded="false" aria-controls="overview-ghost-finance-terminal" hidden>
+                                                <span>Read more</span> <svg class="product-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                                            </button>
+                                        </div>
+
+                                        <div class="achievements">
+                                            <div class="achievement">
+                                                <span>Available on npm: <code>ghost-finance-terminal</code></span>
+                                            </div>
+                                        </div>
+
+                                        <a class="product-link" href="ghost-finance-terminal/index.html">View Ghost Finance Terminal</a>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-header">
+                                            <h3 class="timeline-title">Presence</h3>
+                                            <div class="product-meta">
+                                                <span class="product-status">Active</span>
+                                                <span class="timeline-period">2026 - Present</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-overview">
+                                            <div class="product-overview-text" id="overview-presence">
+                                                <p class="timeline-description">
+                                                    A native personal life dashboard for iPhone and iPad. Presence brings work tracking, fitness, travel planning, notes, and configurable everyday tools into one calm, private app.
+                                                </p>
+                                            </div>
+                                            <button class="product-overview-toggle" type="button" aria-expanded="false" aria-controls="overview-presence" hidden>
+                                                <span>Read more</span> <svg class="product-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                                            </button>
+                                        </div>
+                                        <div class="achievements">
+                                            <div class="achievement"><span>Built natively with SwiftUI for iOS and iPadOS 18 or newer</span></div>
+                                            <div class="achievement"><span>Includes optional private iCloud synchronization and Home Screen widgets</span></div>
+                                        </div>
+                                        <a class="product-link" href="presence-app/index.html">View Presence</a>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-header">
+                                            <h3 class="timeline-title">Seed</h3>
+                                            <div class="product-meta">
+                                                <span class="product-status">Active</span>
+                                                <span class="timeline-period">2026 - Present</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-overview">
+                                            <div class="product-overview-text" id="overview-seed">
+                                                <p class="timeline-description">
+                                                    A calm, local-first startup intelligence app for founders and startup explorers. Seed brings runway, capital, evidence, and credible startup signals into one clear daily picture.
+                                                </p>
+                                            </div>
+                                            <button class="product-overview-toggle" type="button" aria-expanded="false" aria-controls="overview-seed" hidden>
+                                                <span>Read more</span> <svg class="product-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                                            </button>
+                                        </div>
+                                        <div class="achievements">
+                                            <div class="achievement"><span>Built for iPhone with a local-first approach</span></div>
+                                            <div class="achievement"><span>Evidence-backed insights without the noise</span></div>
+                                        </div>
+                                        <a class="product-link" href="seed/index.html">View Seed</a>
+                                    </div>
                                 </div>
                             </div>
-                            <p class="timeline-description">
-                                Loop is a location based safety application that helps users stay safe by providing real-time alerts and safety tips based on their location.
-                                With a community driven approach, Loop empowers users to share safety information and stay informed about potential risks in their area.
-                            </p>
-
-                            <div class="achievements">
-                                <div class="achievement">
-                                    <span>Currently in development</span>
-                                </div>
-                                <div class="achievement">
-                                    <span>Will be available in App Store and Google Play</span>
-                                </div>
-                            </div>
-
-                            <a class="product-link" href="https://www.loopsafety.online">View Loop Safety</a>
                         </div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="timeline-title">Ghost Finance Terminal</h3>
-                                <div class="product-meta">
-                                    <span class="product-status">Active</span>
-                                    <span class="timeline-period">2026 - Present</span>
-                                </div>
-                            </div>
-                            <p class="timeline-description">
-                                A CLI-first financial terminal designed for traders and investors. Ghost Finance Terminal provides real-time market data, news, sentiment analysis, insider trading insights, terminal-native charts, and AI-powered research through an Orb AI watchlist.
-                            </p>
-
-                            <div class="achievements">
-                                <div class="achievement">
-                                    <span>Available on npm: <code>ghost-finance-terminal</code></span>
-                                </div>
-                            </div>
-
-                            <a class="product-link" href="ghost-finance-terminal/index.html">View Ghost Finance Terminal</a>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="timeline-title">Presence</h3>
-                                <div class="product-meta">
-                                    <span class="product-status">Active</span>
-                                    <span class="timeline-period">2026 - Present</span>
-                                </div>
-                            </div>
-                            <p class="timeline-description">
-                                A native personal life dashboard for iPhone and iPad. Presence brings work tracking, fitness, travel planning, notes, and configurable everyday tools into one calm, private app.
-                            </p>
-                            <div class="achievements">
-                                <div class="achievement"><span>Built natively with SwiftUI for iOS and iPadOS 18 or newer</span></div>
-                                <div class="achievement"><span>Includes optional private iCloud synchronization and Home Screen widgets</span></div>
-                            </div>
-                            <a class="product-link" href="presence-app/index.html">View Presence</a>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="timeline-title">Seed</h3>
-                                <div class="product-meta">
-                                    <span class="product-status">Active</span>
-                                    <span class="timeline-period">2026 - Present</span>
-                                </div>
-                            </div>
-                            <p class="timeline-description">
-                                A calm, local-first startup intelligence app for founders and startup explorers. Seed brings runway, capital, evidence, and credible startup signals into one clear daily picture.
-                            </p>
-                            <div class="achievements">
-                                <div class="achievement"><span>Built for iPhone with a local-first approach</span></div>
-                                <div class="achievement"><span>Evidence-backed insights without the noise</span></div>
-                            </div>
-                            <a class="product-link" href="seed/index.html">View Seed</a>
-                        </div>
-                    </div>
-                </div>
+                </details>
             </section>
 
             <!-- Blog Section - Coming soon -->
@@ -2699,7 +2736,7 @@
         </div>
     </div>
 
-        <script src="assets/js/main.js?v=philosophical-quotes"></script>
+        <script src="assets/js/main.js?v=product-overview-preview"></script>
     <script type="text/plain" data-legacy-inline-script>
         const themeToggle = document.getElementById('themeToggle');
         const heroTerminalCTA = document.getElementById('heroTerminalCTA');
