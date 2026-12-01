@@ -1674,6 +1674,155 @@
             margin-bottom: 32px;
         }
 
+        .collaboration-form {
+            max-width: 440px;
+            margin: 22px auto 0;
+        }
+
+        .collaboration-composer {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            padding: 2px 3px 2px 0;
+            border: 1px solid var(--border-primary);
+            border-radius: 24px;
+            background: var(--bg-card);
+            transition: border-color .25s ease, box-shadow .35s ease;
+        }
+
+        .collaboration-composer::after {
+            content: '';
+            position: absolute;
+            inset: auto 17px -2px;
+            height: 3px;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(90deg, transparent 39%, var(--accent-secondary) 50%, transparent 61%);
+            background-size: 230% 100%;
+            background-repeat: no-repeat;
+            filter: blur(2px);
+        }
+
+        .collaboration-composer:focus-within {
+            border-color: color-mix(in srgb, var(--accent-primary) 65%, var(--border-primary));
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 9%, transparent),
+                0 0 24px color-mix(in srgb, var(--accent-secondary) 17%, transparent);
+        }
+
+        .collaboration-composer:focus-within::after { animation: collaboration-shimmer 3.8s ease-in-out; }
+
+        @keyframes collaboration-shimmer {
+            0% { background-position: 100% 0; opacity: 0; }
+            28%, 68% { opacity: .4; }
+            100% { background-position: 0 0; opacity: 0; }
+        }
+
+        .collaboration-composer textarea {
+            flex: 1;
+            min-width: 0;
+            min-height: 44px;
+            max-height: 128px;
+            padding: 11px 2px 11px 15px;
+            border: 0;
+            background: transparent;
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 1rem;
+            line-height: 1.4;
+            field-sizing: content;
+            resize: none;
+            overflow-y: auto;
+        }
+
+        .collaboration-composer textarea:focus { outline: none; }
+        .collaboration-composer textarea::placeholder { color: var(--text-tertiary); }
+
+        .collaboration-composer button {
+            position: relative;
+            align-self: center;
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .collaboration-composer button::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+            transition: background-color .22s ease, box-shadow .28s ease, transform .22s ease;
+        }
+
+        .collaboration-composer button::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px solid var(--accent-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(.85);
+            transition: opacity .2s ease, transform .28s cubic-bezier(.2, .75, .3, 1);
+        }
+
+        .collaboration-composer button:focus-visible { outline: none; }
+
+        .collaboration-composer button:is(:hover, :focus-visible)::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .collaboration-composer svg {
+            position: relative;
+            width: 19px;
+            height: 19px;
+        }
+
+        .collaboration-composer button:is(:hover, :focus-visible)::before {
+            background: color-mix(in srgb, var(--accent-primary) 24%, transparent);
+            box-shadow: 0 0 14px color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+        }
+
+        .collaboration-composer button:is(:hover, :focus-visible) svg {
+            animation: collaboration-plane-flight .72s ease-in-out;
+        }
+
+        @keyframes collaboration-plane-flight {
+            0% { transform: translate(0, 0); opacity: 1; }
+            15% { transform: translate(-2px, 2px); opacity: 1; }
+            44% { transform: translate(21px, -23px); opacity: 0; }
+            45% { transform: translate(-13px, 13px); opacity: 0; }
+            83% { transform: translate(1px, -1px); opacity: 1; }
+            100% { transform: translate(0, 0); opacity: 1; }
+        }
+
+        .collaboration-composer button:active::before { transform: scale(.92); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .collaboration-composer:focus-within::after { animation: none; }
+            .collaboration-composer button:is(:hover, :focus-visible) svg { animation: none; }
+            .collaboration-composer,
+            .collaboration-composer button::before,
+            .collaboration-composer button::after { transition: none; transform: none; }
+            .collaboration-composer button:active::before { transform: none; }
+        }
+
+        #collaborationHint {
+            margin-top: 8px;
+            color: var(--text-tertiary);
+            font-size: .75rem;
+        }
+
         .companies-section h2 {
             font-size: 1.875rem;
             font-weight: 200;

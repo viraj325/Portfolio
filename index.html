@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="assets/styles/main.css?v=globe-button-first">
+        <link rel="stylesheet" href="assets/styles/main.css?v=collaboration-plane-flight">
     <style>
         :root {
             --amber-25: #fffbf0;
@@ -2673,6 +2673,15 @@
                 <p>
                     I'm always interested in new opportunities and meaningful projects.
                 </p>
+                <form class="collaboration-form" id="collaborationForm" hidden>
+                    <div class="collaboration-composer">
+                        <textarea name="message" rows="1" maxlength="500" required aria-label="Your message" aria-describedby="collaborationHint" placeholder="Write a message…"></textarea>
+                        <button type="submit" aria-label="Send by email" title="Send by email">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-6.4 18-3.5-8.1L3 9.4 21 3Zm0 0-9.9 9.9"/></svg>
+                        </button>
+                    </div>
+                    <p id="collaborationHint">Opens your email app.</p>
+                </form>
             </section>
 
             <section class="final-section last-updated">
@@ -2682,7 +2691,7 @@
         </div>
     </div>
 
-        <script src="assets/js/main.js?v=2026-12-01-travel-globe"></script>
+        <script src="assets/js/main.js?v=collaboration-message"></script>
     <script type="text/plain" data-legacy-inline-script>
         const themeToggle = document.getElementById('themeToggle');
         const heroTerminalCTA = document.getElementById('heroTerminalCTA');

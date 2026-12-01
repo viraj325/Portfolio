@@ -14,6 +14,27 @@ const themeToggle = document.getElementById('themeToggle');
         const savedTheme = localStorage.getItem('theme') || 'light';
         body.setAttribute('data-theme', savedTheme);
 
+        const collaborationForm = document.getElementById('collaborationForm');
+        const contactEmail = document.querySelector('.contact-item[href^="mailto:"]');
+        if (collaborationForm && contactEmail) {
+            const message = collaborationForm.elements.namedItem('message');
+            message.addEventListener('input', () => message.setCustomValidity(''));
+            collaborationForm.addEventListener('submit', event => {
+                event.preventDefault();
+                const draft = message.value.trim();
+                if (!draft) {
+                    message.setCustomValidity('Write a message before sending.');
+                    message.reportValidity();
+                    return;
+                }
+
+                const subject = encodeURIComponent('Portfolio collaboration');
+                const body = encodeURIComponent(draft.replace(/\r?\n/g, '\r\n'));
+                window.location.href = `${contactEmail.href}?subject=${subject}&body=${body}`;
+            });
+            collaborationForm.hidden = false;
+        }
+
         const travelMore = document.getElementById('travelMore');
         const extraTravelPlaces = document.querySelectorAll('#travelPlaces [data-travel-extra]');
         if (travelMore && extraTravelPlaces.length) {
