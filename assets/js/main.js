@@ -288,6 +288,14 @@ const themeToggle = document.getElementById('themeToggle');
             }
         }
 
+        function terminalProducts() {
+            return Array.from(document.querySelectorAll('#products .timeline-content'), card => ({
+                name: card.querySelector('.timeline-title').textContent.trim(),
+                description: card.querySelector('.timeline-description').textContent.trim().replace(/\s+/g, ' '),
+                href: card.querySelector('.product-link').getAttribute('href')
+            }));
+        }
+
         const terminalCommands = {
             help: () => {
                 printLines([
@@ -303,9 +311,9 @@ const themeToggle = document.getElementById('themeToggle');
                     '<span class="tag">timeline</span> Show all career events in chronological order',
                     '<span class="tag">updates</span> Show monthly overview sync and stock snapshot dates',
                     '<span class="tag">xbox</span> Show my Xbox gamer tag and profile',
-                    '<span class="tag">traveling</span> Show travel and globe status',
+                    '<span class="tag">traveling</span> Show destinations and map views',
                     '<span class="tag">version</span> Show last updated and build information',
-                    '<span class="tag">open &lt;site&gt;</span> Open links (linkedin, github, email, appstore, presence, seed, ghost, loop, xbox, news, timeline)',
+                    '<span class="tag">open &lt;site&gt;</span> Open products, travel, collaborate, news, timeline, or a contact link',
                     '<span class="tag">theme &lt;mode&gt;</span> Switch theme (light, dark)',
                     '<span class="tag">resume</span> Request a resume summary',
                     '<span class="tag">clear</span> Clear terminal output',
@@ -315,8 +323,8 @@ const themeToggle = document.getElementById('themeToggle');
             about: () => {
                 printLines([
                     'I am Viraj Patel, a Senior Software Engineer building mobile-first applications.',
-                    'My portfolio highlights Loop Safety, Ghost Finance Terminal, Presence, Seed, and company milestones from my career.',
-                    'Try `timeline`, `companies`, `updates`, `experience`, `products`, or `xbox` to explore.'
+                    'This portfolio collects my applications, career milestones, and travels.',
+                    'Try `products`, `timeline`, or `traveling` to explore.'
                 ]);
             },
             contact: () => {
@@ -325,17 +333,16 @@ const themeToggle = document.getElementById('themeToggle');
                     '  Email: virajpatel325@gmail.com',
                     '  GitHub: https://github.com/viraj325',
                     '  LinkedIn: https://www.linkedin.com/in/viraj-patel-b9baa3143/',
-                    '  Xbox: viraj325 — https://www.xbox.com/play/user/viraj325'
+                    '  Xbox: viraj325 — https://www.xbox.com/play/user/viraj325',
+                    '  Use `open collaborate` to write a quick email draft from the portfolio.'
                 ]);
             },
             products: () => {
                 printLines([
-                    'Active application products:',
-                    '  • Loop Safety — a location-based safety app that provides alerts, safety tips, and community-driven updates.',
-                    '  • Ghost Finance Terminal — a CLI-first financial terminal with market data, news, sentiment, insider trading, charts, and AI research.',
-                    '  • Presence — a native personal life dashboard for iPhone and iPad, bringing work, fitness, travel, notes, and everyday tools together.',
-                    '  • Seed — a calm, local-first startup intelligence app for founders and startup explorers.',
-                    '  • More projects are coming soon. Stay tuned!'
+                    'Application products:',
+                    ...terminalProducts().map(({ name, description, href }) =>
+                        `  • <a href="${terminalText(href)}" target="_blank" rel="noopener noreferrer">${terminalText(name)}</a> — ${terminalText(description)}`),
+                    'Use `open products` to view the product deck and expand each overview.'
                 ]);
             },
             resume: () => printCareerHistory(true),
@@ -355,21 +362,22 @@ const themeToggle = document.getElementById('themeToggle');
                 printCompanyData('Company market data:');
             },
             traveling: () => {
+                const destinations = document.querySelectorAll('#travelPlaces span.travel-place');
                 printLines([
-                    'Travel status:',
-                    '  Active globe tracking is enabled on this portfolio page.',
-                    '  Explore locations, routes, and travel history via the interactive map.'
+                    `Traveling — ${destinations.length} destinations:`,
+                    '  Signature: the glowing outline map.',
+                    '  Dotted: the flat map with destination pins and regional highlights.',
+                    '  Dotted Globe: a draggable, rotating globe with destination labels.',
+                    'Use `open travel` to see the photo-stamp timeline.'
                 ]);
             },
             version: () => {
+                const updated = document.querySelector('.last-updated time')?.textContent.trim();
                 printLines([
-                    'Portfolio CLI v1.4.0',
-                    'Last updated: December 1, 2026',
-                    'Build: scroll-drawn career pathway, branded company views, monthly overviews and stock snapshots',
-                    'Products: Loop Safety, Ghost Finance Terminal, Presence, Seed',
-                    'Timeline: company-news/index.html — curved pathway with scroll-revealed event panels',
-                    'Views: Entire Timeline (orange), Wells Fargo (neutral whites/grays with red/yellow accents), JPMorganChase (gold/sand), NetJets (navy/neutral)',
-                    'Charts: WFC, JPM, and BRK.B (Berkshire Hathaway, NetJets parent company)'
+                    'Portfolio CLI v1.5.0',
+                    ...(updated ? [`Last updated: ${terminalText(updated)}`] : []),
+                    'Build: amber terminal, expandable product deck, photo-stamp timeline, and rotating dotted globe.',
+                    'Use `updates` for company overview and stock snapshot dates.'
                 ]);
             },
             clear: () => {
@@ -421,7 +429,7 @@ const themeToggle = document.getElementById('themeToggle');
                     const period = `${careerDate(company.employment.start)} — ${company.employment.end ? careerDate(company.employment.end) : 'Present'}`;
                     lines.push(`  • ${terminalText(company.name)}: ${period}`);
                 }
-                if (resume) lines.push('  Products: Loop Safety, Ghost Finance Terminal, Presence, Seed.', '  Full resume available upon request via email or LinkedIn.');
+                if (resume) lines.push(`  Products: ${terminalProducts().map(({ name }) => terminalText(name)).join(', ')}.`, '  Full resume available upon request via email or LinkedIn.');
                 lines.push('Use `timeline` for the full career journey, `companies` for current overviews, or `open timeline` for the curved pathway.');
                 printLines(lines);
             } catch (error) {
@@ -502,7 +510,7 @@ const themeToggle = document.getElementById('themeToggle');
                     setTheme(normalized);
                     printLines([`Theme switched to ${normalized}.`]);
                 } else {
-                    printLines([`Unknown theme: ${value}`, 'Use `theme <mode>` with light or dark.']);
+                    printLines([`Unknown theme: ${terminalText(value)}`, 'Use `theme &lt;mode&gt;` with light or dark.']);
                 }
             },
             open: (value) => {
@@ -513,6 +521,9 @@ const themeToggle = document.getElementById('themeToggle');
                     xbox: 'https://www.xbox.com/play/user/viraj325',
                     news: 'company-news/index.html',
                     timeline: 'company-news/index.html',
+                    products: '#products',
+                    travel: 'travel/index.html',
+                    collaborate: '#collaborate',
                     email: 'mailto:virajpatel325@gmail.com',
                     appstore: 'https://apps.apple.com/us/app/seed-venture-beyond/id6443686127',
                     'app store': 'https://apps.apple.com/us/app/seed-venture-beyond/id6443686127',
@@ -523,11 +534,11 @@ const themeToggle = document.getElementById('themeToggle');
                     mail: 'mailto:virajpatel325@gmail.com'
                 };
 
-                if (urls[normalized]) {
+                if (Object.hasOwn(urls, normalized)) {
                     window.open(urls[normalized], '_blank', 'noopener,noreferrer');
                     printLines([`Opening ${normalized} in new tab...`]);
                 } else {
-                    printLines([`Unknown link: ${value}`, 'Available: linkedin, github, email, appstore, presence, seed, ghost, loop, mail, xbox, news, timeline']);
+                    printLines([`Unknown link: ${terminalText(value)}`, `Available: ${Object.keys(urls).join(', ')}`]);
                 }
             }
         };
@@ -564,35 +575,17 @@ const themeToggle = document.getElementById('themeToggle');
             body.classList.add('terminal-open');
             terminalOverlay.classList.remove('hidden');
             terminalOverlay.setAttribute('aria-hidden', 'false');
+            if (window.innerWidth > 640) terminalInput?.focus({ preventScroll: true });
             if (!terminalBody.innerHTML.trim()) {
-                const isMobile = window.innerWidth <= 640;
-                const introMessage = isMobile ? [
+                printLines([
                     '<span class="terminal-command">viraj@portfolio:~$ whoami</span>',
-                    'Senior Software Engineer | Product Builder',
+                    'Viraj Patel · Senior Software Engineer',
                     '',
-                    '<span class="terminal-command">viraj@portfolio:~$ ls commands/</span>',
-                    '<span class="tag">help</span> <span class="tag">experience</span> <span class="tag">timeline</span> <span class="tag">companies</span> <span class="tag">updates</span> <span class="tag">xbox</span>',
+                    '<span class="terminal-command">viraj@portfolio:~$ ls</span>',
+                    '<span class="tag">products</span> <span class="tag">timeline</span> <span class="tag">traveling</span> <span class="tag">contact</span>',
                     '',
-                    '<span class="terminal-command">viraj@portfolio:~$ echo "Ready to explore?"</span>',
-                    'Ready to explore.'
-                ] : [
-                    '<span class="terminal-command">viraj@portfolio:~$ whoami</span>',
-                    'Senior Software Engineer | Product Builder | Tech Enthusiast',
-                    '',
-                    '<span class="terminal-command">viraj@portfolio:~$ ls commands/</span>',
-                    '<span class="tag">products</span> <span class="tag">experience</span> <span class="tag">timeline</span> <span class="tag">companies</span> <span class="tag">updates</span> <span class="tag">xbox</span>',
-                    '',
-                    '<span class="terminal-command">viraj@portfolio:~$ cat mission.txt</span>',
-                    '"Building useful products."',
-                    '"Crafting experiences."',
-                    '"Turning ideas into impact."',
-                    '',
-                    '<span class="terminal-command">viraj@portfolio:~$ echo "Ready to see more?"</span>',
-                    'Ready to see more?',
-                    '',
-                    '<span class="terminal-command">viraj@portfolio:~$ type help to explore my work -></span>'
-                ];
-                printLines(introMessage);
+                    'Type <span class="tag">help</span> for all commands.'
+                ]);
             }
         }
 
@@ -610,16 +603,16 @@ const themeToggle = document.getElementById('themeToggle');
                 return;
             }
 
-            printLine(`viraj@portfolio:~$ ${trimmed}`, 'terminal-command');
+            printLine(`viraj@portfolio:~$ ${terminalText(trimmed)}`, 'terminal-command');
 
             const normalized = trimmed.toLowerCase();
-            if (terminalCommands[normalized]) {
+            if (Object.hasOwn(terminalCommands, normalized)) {
                 terminalCommands[normalized]();
                 return;
             }
 
             const [base, ...args] = normalized.split(' ');
-            if (commandPatterns[base]) {
+            if (Object.hasOwn(commandPatterns, base)) {
                 commandPatterns[base](args.join(' '));
                 return;
             }
@@ -630,7 +623,7 @@ const themeToggle = document.getElementById('themeToggle');
             }
 
             printLines([
-                `Command not found: ${trimmed}`,
+                `Command not found: ${terminalText(trimmed)}`,
                 'Type `help` for a list of valid commands.'
             ]);
         }
@@ -683,18 +676,19 @@ const themeToggle = document.getElementById('themeToggle');
 
         function handleKeyDown(event) {
             if (terminalOverlay.classList.contains('hidden')) return;
-            if (event.target === terminalInput) return;
-
-            event.preventDefault();
+            if (event.target.closest?.('input, button, a') || event.ctrlKey || event.metaKey || event.altKey) return;
 
             if (event.key === 'Enter') {
+                event.preventDefault();
                 const command = currentCommand;
                 clearInput();
                 handleCommand(command);
             } else if (event.key === 'Backspace') {
+                event.preventDefault();
                 currentCommand = currentCommand.slice(0, -1);
                 updateTypedText();
             } else if (event.key.length === 1) {
+                event.preventDefault();
                 currentCommand += event.key;
                 updateTypedText();
             }

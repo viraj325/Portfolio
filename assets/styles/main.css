@@ -2980,3 +2980,67 @@
 .company-news-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .28s ease; }
 .company-news-link:hover::after, .company-news-link:focus-visible::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .company-news-link::after { transition: none; } }
+
+/* Keep terminal surfaces and text on the same amber palette as the homepage. */
+#terminalOverlay {
+    --terminal-yellow: var(--amber-400);
+    --terminal-orange: #ffb76b;
+    --terminal-ink: #f1e3ce;
+    --terminal-rule: color-mix(in srgb, var(--accent-secondary) 24%, transparent);
+    --terminal-surface: color-mix(in srgb, var(--accent-secondary) 6%, var(--bg-primary));
+    --terminal-wash: 10%;
+    background: var(--bg-primary);
+}
+
+[data-theme="light"] #terminalOverlay {
+    --terminal-yellow: var(--amber-800);
+    --terminal-orange: #9d4c13;
+    --terminal-ink: #3e2a1b;
+    --terminal-wash: 17%;
+}
+
+#terminalOverlay .terminal-window {
+    background: radial-gradient(ellipse at 12% 6%, color-mix(in srgb, var(--accent-secondary) var(--terminal-wash), transparent), transparent 59%),
+        var(--bg-primary);
+    color: var(--terminal-ink);
+}
+
+#terminalOverlay .terminal-titlebar {
+    background: var(--terminal-surface);
+    border-color: var(--terminal-rule);
+}
+
+#terminalOverlay .terminal-circle.close { background: var(--amber-600); }
+#terminalOverlay .terminal-circle.minimize { background: var(--amber-500); }
+#terminalOverlay .terminal-circle.expand { background: var(--amber-400); }
+#terminalOverlay .terminal-close { color: var(--terminal-orange); }
+#terminalOverlay .terminal-close:is(:hover, :focus-visible) {
+    color: var(--terminal-yellow);
+    background: color-mix(in srgb, var(--accent-secondary) 13%, transparent);
+}
+
+#terminalOverlay .terminal-body {
+    color: var(--terminal-ink);
+    scrollbar-color: var(--terminal-rule) transparent;
+}
+
+#terminalOverlay :is(.terminal-command, .prompt, .terminal-line strong) { color: var(--terminal-yellow); }
+#terminalOverlay :is(.terminal-line .accent, .terminal-line a, .terminal-line code) { color: var(--terminal-orange); }
+#terminalOverlay .terminal-line a { text-underline-offset: 3px; }
+#terminalOverlay .terminal-line a:is(:hover, :focus-visible) { color: var(--terminal-yellow); }
+
+#terminalOverlay .tag {
+    color: var(--terminal-yellow);
+    border-color: var(--terminal-rule);
+    background: color-mix(in srgb, var(--accent-secondary) 9%, transparent);
+}
+
+#terminalOverlay .input-row {
+    background: var(--terminal-surface);
+    border-color: var(--terminal-rule);
+}
+
+#terminalOverlay .input-row:focus-within { border-color: var(--terminal-orange); }
+#terminalOverlay .typed-text { color: var(--terminal-ink); }
+#terminalOverlay .cursor { background: var(--terminal-yellow); }
+#terminalOverlay ::selection { color: var(--bg-primary); background: var(--terminal-yellow); }
