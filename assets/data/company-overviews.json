@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25T07:09:32.266854Z",
+  "updatedAt": "2026-12-02T09:52:24.772406Z",
   "companies": {
     "wells-fargo": {
       "metrics": [
@@ -36,8 +36,8 @@
         "title": "Financial report · 2026-09-30",
         "url": "https://www.sec.gov/Archives/edgar/data/72971/000007297126000327/"
       },
-      "lastSyncedAt": "2026-11-25T07:09:32.266854Z",
-      "lastAttemptAt": "2026-11-25T07:09:32.266854Z",
+      "lastSyncedAt": "2026-12-02T09:52:24.772406Z",
+      "lastAttemptAt": "2026-12-02T09:52:24.772406Z",
       "status": "ok"
     },
     "netjets": {
@@ -45,14 +45,14 @@
         {
           "value": "1,000+",
           "label": "Aircraft maintained and operated",
-          "asOf": "Company website · checked 2026-11-25",
+          "asOf": "Company website · checked 2026-12-02",
           "source": "NetJets aviation provider guide",
           "url": "https://www.netjets.com/en-gb/choosing-aviation-provider"
         },
         {
           "value": "5,000+",
           "label": "Airports accessible worldwide",
-          "asOf": "Company website · checked 2026-11-25",
+          "asOf": "Company website · checked 2026-12-02",
           "source": "NetJets aviation provider guide",
           "url": "https://www.netjets.com/en-gb/choosing-aviation-provider"
         }
@@ -61,8 +61,8 @@
         "title": "Official aviation overview",
         "url": "https://www.netjets.com/en-gb/choosing-aviation-provider"
       },
-      "lastSyncedAt": "2026-11-25T07:09:32.266854Z",
-      "lastAttemptAt": "2026-11-25T07:09:32.266854Z",
+      "lastSyncedAt": "2026-12-02T09:52:24.772406Z",
+      "lastAttemptAt": "2026-12-02T09:52:24.772406Z",
       "status": "ok"
     },
     "jpmorgan-chase": {
@@ -93,8 +93,8 @@
         "title": "Q3 2026 quarterly report",
         "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/corp-q3-2026.pdf"
       },
-      "lastSyncedAt": "2026-11-25T07:09:32.266854Z",
-      "lastAttemptAt": "2026-11-25T07:09:32.266854Z",
+      "lastSyncedAt": "2026-12-02T09:52:24.772406Z",
+      "lastAttemptAt": "2026-12-02T09:52:24.772406Z",
       "status": "ok"
     }
   }

@@ -1,24 +1,24 @@
 {
-  "updatedAt": "2026-11-24T20:49:49.976765Z",
+  "updatedAt": "2026-12-02T09:52:24.715323Z",
   "source": "Yahoo Finance",
   "quotes": [
     {
       "symbol": "WFC",
-      "price": 81.19,
+      "price": 81.49,
       "direction": "up",
-      "asOf": "2026-11-24T20:49:48Z"
+      "asOf": "2026-12-01T21:04:13Z"
     },
     {
       "symbol": "BRK-B",
-      "price": 576.93,
-      "direction": "up",
-      "asOf": "2026-11-24T20:49:48Z"
+      "price": 573.72,
+      "direction": "down",
+      "asOf": "2026-12-01T21:03:46Z"
     },
     {
       "symbol": "JPM",
-      "price": 316.73,
+      "price": 324.11,
       "direction": "up",
-      "asOf": "2026-11-24T20:49:45Z"
+      "asOf": "2026-12-01T21:00:02Z"
     }
   ]
 }
